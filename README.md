@@ -10,6 +10,8 @@ https://johukku.com/ のソースです。johukku の個人サイトで、ブラ
 - [media-converter](https://github.com/johukku/media-converter) … メディアコンバーター
 - [subtitle-editor](https://github.com/johukku/subtitle-editor) … 字幕エディター
 
+AI（Claude Code など）に作業させるときの決まりは [CLAUDE.md](CLAUDE.md) にあります。
+
 ## 構成
 
 静的な HTML を Cloudflare Pages で配信し、掲示板とアクセスカウンターだけ Pages Functions と D1 で動かしています。
@@ -56,3 +58,29 @@ npx wrangler pages dev
 ```
 
 `.dev.vars` に `ADMIN_TOKEN` と `IP_SALT` を書いておくと、掲示板と管理ページも動き、カウンターも数えるようになります（`IP_SALT` が無いと数字は出ますが増えません。`.dev.vars` はコミットしません）。
+
+## 確認の道具（`tools/`）
+
+| コマンド | いつ | 何を見るか |
+|---|---|---|
+| `python tools/check_html.py` | push の前 | タグの閉じ忘れ、id の重複、日本語の文の途中の改行、`<head>` の読み込み。`--fix` を付けると改行を詰める |
+| `python tools/verify_live.py` | push の後 | 本番の配信ファイルを全部取ってきて、リポジトリと同じか。sitemap・転送・管理画面のヘッダ・API も見る。カウンターは増やさない |
+
+## 2 台の PC で作業する
+
+デスクトップ PC とノート PC の両方で触ります。決まりの全文は [CLAUDE.md](CLAUDE.md) の「2 台の PC で作業するときの決まり」。
+
+- 始める前に `git pull`、区切りがついたら commit して push（push すると本番に出ます）
+- 同じファイルを 2 台で同時に変えない
+- 本番の Cloudflare を直接変える作業（`--remote`・secret・設定）はデスクトップで
+
+ノート PC で初めて使うとき：
+
+```
+gh auth login
+gh repo clone johukku/site
+cd site
+```
+
+確認の道具には Python、手元でサイトを動かすには Node.js が要ります（無くても編集と push はできます）。
+

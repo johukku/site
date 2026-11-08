@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""public/ の HTML を、push する前に見る。
+- タグの閉じ忘れ・id の重複
+- 日本語の文の途中の改行（ブラウザが空白として出すので、句点の後ろなどに空きができる）
+- <head> の読み込み（共通の CSS・Google Fonts・広告のタグ）が決まりどおりか
+使い方: python tools/check_html.py         見るだけ
+        python tools/check_html.py --fix   日本語の途中の改行を詰めてから見る（<script> などの中は触らない）
+リポジトリのどこから動かしてもよい。"""
+import io
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+GAME = "games/0500/play/index.html"          # ゲーム本体。別の場所で作った物の写しなので見ない
+NO_ADS = {"admin/index.html", GAME}           # 広告のタグを入れないページ
+FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap"
+ADS = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+JA = r"[^\x00-\x7F]"
+JA_BREAK = re.compile(r"(?<=" + JA + r")\n[ \t]*(?=" + JA + r")")
+PROTECT = re.compile(r"<(script|style|pre|textarea)\b.*?</\1>", re.S | re.I)
+# --fix で詰める改行：日本語どうしの間、日本語と行内のタグの間
+INLINE_OPEN = r"<(?:a|strong|code|span|time|em|ruby)\b"
+INLINE_CLOSE = r"</(?:a|strong|code|span|time|em|ruby)>"
+JOIN_RULES = [
+    (JA_BREAK, ""),
+    (re.compile(r"(?<=" + JA + r")\n[ \t]*(?=" + INLINE_OPEN + r")"), ""),
+    (re.compile(r"(" + INLINE_CLOSE + r")\n[ \t]*(?=" + JA + r")"), r"\1"),
+]
+
+
+def join_ja_lines(src):
+    """<script>・<style>・<pre>・<textarea> の外だけで、日本語の途中の改行を詰める。"""
+    out, last = [], 0
+    for m in PROTECT.finditer(src):
+        chunk = src[last:m.start()]
+        for rule, rep in JOIN_RULES:
+            chunk = rule.sub(rep, chunk)
+        out += [chunk, m.group(0)]
+        last = m.end()
+    chunk = src[last:]
+    for rule, rep in JOIN_RULES:
+        chunk = rule.sub(rep, chunk)
+    out.append(chunk)
+    return "".join(out)
+
+
+if "--fix" in sys.argv:
+    for path in sorted(PUBLIC.rglob("*.html")):
+        if path.relative_to(PUBLIC).as_posix() == GAME:
+            continue
+        src = io.open(path, encoding="utf-8", newline="").read()
+        fixed = join_ja_lines(src)
+        if fixed != src:
+            io.open(path, "w", encoding="utf-8", newline="").write(fixed)
+            print("詰めた", path.relative_to(PUBLIC).as_posix())
+    print()
+
+
+class Tags(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.errs, self.ids = [], [], {}
+
+    def handle_starttag(self, tag, attrs):
+        i = dict(attrs).get("id")
+        if i:
+            self.ids[i] = self.ids.get(i, 0) + 1
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack:
+            self.errs.append("{} 行目: 余分な </{}>".format(self.getpos()[0], tag))
+        elif self.stack[-1] != tag:
+            self.errs.append("{} 行目: </{}> のはずが </{}>".format(self.getpos()[0], self.stack[-1], tag))
+            self.stack.pop()
+        else:
+            self.stack.pop()
+
+
+problems = 0
+for path in sorted(PUBLIC.rglob("*.html")):
+    rel = path.relative_to(PUBLIC).as_posix()
+    if rel == GAME:
+        continue
+    src = io.open(path, encoding="utf-8").read()
+    errs = []
+
+    t = Tags()
+    t.feed(src)
+    errs += t.errs
+    if t.stack:
+        errs.append("閉じていないタグ: " + ", ".join(t.stack))
+    errs += ["id の重複: {} ({} 回)".format(k, v) for k, v in t.ids.items() if v > 1]
+
+    body = PROTECT.sub("", src)
+    for m in JA_BREAK.finditer(body):
+        line = body.count("\n", 0, m.start()) + 1
+        errs.append("日本語の途中で改行（{} 行目あたり）: …{}⏎{}…".format(
+            line, body[max(0, m.start() - 8):m.start()], body[m.end():m.end() + 8]))
+
+    head = src.split("</head>")[0]
+    if head.count('href="/assets/style.css"') != 1:
+        errs.append("<head> に /assets/style.css が 1 回ではない")
+    if head.count(FONTS) != 1:
+        errs.append("<head> に Google Fonts の読み込みが 1 回ではない（URL が決まりと違う可能性）")
+    elif head.index(FONTS) > head.index('href="/assets/style.css"'):
+        errs.append("Google Fonts は /assets/style.css より前に読み込む")
+    if rel in NO_ADS:
+        if ADS in src:
+            errs.append("このページには広告のタグを入れない")
+    elif ADS not in head:
+        errs.append("<head> に広告のタグが無い（プライバシーポリシーは「管理画面とゲーム以外の全ページ」と書いている）")
+
+    if errs:
+        problems += 1
+        print("NG", rel)
+        for e in errs:
+            print("   ", e)
+    else:
+        print("OK", rel)
+
+game = PUBLIC / GAME
+if game.exists():
+    g = io.open(game, encoding="utf-8").read()
+    if "fonts.googleapis.com" in g or ADS in g:
+        problems += 1
+        print("NG", GAME, "  ゲーム本体に Google Fonts か広告のタグが入っている")
+
+print("\n問題のあるファイル: {} 件".format(problems))
+sys.exit(1 if problems else 0)
