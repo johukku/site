@@ -22,8 +22,8 @@ public/              配信されるファイル（この中身だけが公開�
   games/             ゲームの一覧
     0500/            〇五〇〇 の紹介。play/ が本体（C:\自由\〇五〇〇 の 1 ファイルをそのまま写したもの）
   novels/            小説（作品を置くときは style.css の .novel と .chapter-nav を使う）
-  bbs/               掲示板（投稿は承認制）
-  admin/             管理ページ（掲示板の承認、訪問者数の内訳、運営者の除外）
+  bbs/               掲示板（書き込むとすぐに出る。運営者は管理ページで非表示・削除できる）
+  admin/             管理ページ（掲示板の非表示・削除と、承認制のころの保留分の公開、訪問者数の内訳、運営者の除外）
   about/  privacy/   このサイトについて・プライバシーポリシー
   assets/            CSS と画像（screenshot.png・downloader.png・editor.png は各ツールの README が表示しているので残す）
   404.html  _headers  _redirects  robots.txt  sitemap.xml  favicon.ico  ads.txt

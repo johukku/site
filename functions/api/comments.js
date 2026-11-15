@@ -1,7 +1,9 @@
 // ============================================================
-//  掲示板（承認制）
-//    GET  /api/comments   承認済みの投稿を返す
-//    POST /api/comments   投稿を受け付ける（保留状態で保存）
+//  掲示板（2026-11-16 から、書き込むとすぐに出る）
+//    GET  /api/comments   公開中の投稿を返す
+//    POST /api/comments   投稿を受け付け、そのまま公開する
+//  運営者は管理画面で非表示・削除できる。承認制だったころに保留になった投稿は
+//  approved = 0 のまま残り、管理画面の「公開する」を押すまで出ない。
 // ============================================================
 
 import { json, clean, hashIp } from "../_shared.js";
@@ -56,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   }
   // 蜜壺（bot はここを埋めがち）
   if (clean(payload.website, 40)) {
-    return json({ ok: true, pending: true }, 200);
+    return json({ ok: true }, 200);
   }
 
   try {
@@ -92,10 +94,10 @@ export async function onRequestPost({ request, env }) {
 
     await env.DB.prepare(
       "INSERT INTO comments (name, body, created_at, ip_hash, approved) " +
-      "VALUES (?, ?, ?, ?, 0)"
+      "VALUES (?, ?, ?, ?, 1)"
     ).bind(name, body, now.toISOString(), ip).run();
 
-    return json({ ok: true, pending: true });
+    return json({ ok: true });
   } catch (e) {
     return json({ error: String(e && e.message ? e.message : e) }, 500);
   }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>掲示板｜johukku</title>
-<meta name="description" content="感想などを気軽に書き込める掲示板です。投稿は確認してから表示されます。">
+<meta name="description" content="感想などを気軽に書き込める掲示板です。書き込むとすぐに表示されます。">
 <link rel="canonical" href="https://johukku.com/bbs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="johukku">
 <meta property="og:title" content="掲示板｜johukku">
-<meta property="og:description" content="感想などを気軽に書き込める掲示板です。投稿は確認してから表示されます。">
+<meta property="og:description" content="感想などを気軽に書き込める掲示板です。書き込むとすぐに表示されます。">
 <meta property="og:url" content="https://johukku.com/bbs/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -44,7 +44,7 @@
   <section>
     <h2>書き込む</h2>
     <div class="note-box">
-      <strong>投稿は確認してから表示されます</strong>書き込んですぐには出ません。目を通してから公開するので、数時間から 1 日ほどかかることがあります。
+      <strong>書き込むとすぐに表示されます</strong>誰でも自由に書き込めます。お名前と本文はそのまま公開されるので、本名や連絡先は書かないでください。URL を含む投稿と、3 分以内の続けての投稿はできません。決まりに合わない書き込みは、予告なく非公開にしたり削除したりすることがあります（<a href="/privacy/">プライバシーポリシー</a>の「掲示板について」）。
       URL を含む投稿は受け付けていません。
     </div>
 
@@ -165,10 +165,11 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || "送信できませんでした。");
-        msg.textContent = "書き込みを受け付けました。確認してから公開しますので、しばらくお待ちください。";
+        msg.textContent = "書き込みました。";
         msg.className = "bbs-msg ok";
         form.reset();
         countEl.textContent = "0";
+        load();
       })
       .catch(function (err) {
         msg.textContent = err.message;
