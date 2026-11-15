@@ -1,20 +1,32 @@
 /* ============================================================
    johukku - 共通スタイル
-   白地に黒い字。太い黒の線と、ずらした影。黄・水色・桃の 3 色。
-   フォントは Google Fonts の M PLUS Rounded 1c（本文と見出し）と
-   DotGothic16（数字・日付のドット文字）。各ページの <head> で読み込む。
+   部屋（マイルーム）の見立て。クリーム色の縦じまの壁紙に、黒い字。太い黒の線と、ずらした影。
+   色は黄・水色・桃の 3 色に、木・コルク・紙の色を足した。
+   フォントは Google Fonts。ロゴ・見出し・メニュー・ボタンは手書き風の Gochi Hand（英字）と
+   Yusei Magic（日本語）、本文は M PLUS Rounded 1c、数字・日付はドット文字の DotGothic16。
+   各ページの <head> で読み込む。
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  --bg: #ffffff;
+  --bg: #fffdf6;
   --paper: #fffdf6;
   --ink: #111111;
   --text: #1a1a1a;
   --muted: #444444;
-  --faint: #666666;   /* 白地で 5.7:1。日付や入力欄の見本の字 */
+  --faint: #666666;   /* 壁紙の濃い縞 #ffeec8 の上で 5.0:1。日付や入力欄の見本の字 */
   --rule: #e6e2d8;
+  --wall: #fff3d6;
+  --wall-2: #ffeec8;
+  --wood: #e2a45c;
+  --wood-2: #d6944b;
+  --wood-line: #8a5226;
+  --cork: #e6bc85;
+  --cork-dot: #cf9e62;
+  --cork-light: #f4d6a8;
+  --shelf-back: #f8e2b6;
+  --rule-blue: #bfe6fb;
 
   --yellow: #ffd23f;
   --yellow-soft: #fff4c2;
@@ -30,17 +42,22 @@
   --shadow: 4px 4px 0 var(--ink);
   --shadow-big: 6px 6px 0 var(--ink);
   --radius: 16px;
+  --wob: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wob-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --box: 14px 22px 12px 20px / 20px 12px 24px 14px;
+  --pill: 40px 60px 44px 56px / 56px 44px 60px 40px;
 
   --sans: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN",
           "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif;
   --dot: "DotGothic16", Consolas, "MS Gothic", monospace;
+  --hand: "Gochi Hand", "Yusei Magic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--bg);
+  background: var(--wall);
 }
 
 body {
@@ -49,7 +66,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: repeating-linear-gradient(90deg, var(--wall) 0 28px, var(--wall-2) 28px 56px);
   color: var(--text);
   font-family: var(--sans);
   font-weight: 500;
@@ -92,14 +109,18 @@ main.wrap { padding-top: 44px; padding-bottom: 80px; flex: 1 0 auto; width: 100%
 
 /* ---------------------------------------------------- ヘッダ */
 
-/* いちばん上に 3 色の帯 */
+/* いちばん上に 3 色の旗。下は木の長押 */
 .site-header {
-  padding: 30px 0 18px;
+  padding: 66px 0 34px;
   border-bottom: var(--line);
   background:
-    linear-gradient(90deg, var(--pink) 0 33.4%, var(--yellow) 33.4% 66.7%, var(--blue) 66.7% 100%)
-      top / 100% 8px no-repeat,
-    var(--bg);
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 3px no-repeat,
+    conic-gradient(from -30deg at 18px 100%, var(--pink) 60deg, transparent 0) 0 2px / 108px 26px repeat-x,
+    conic-gradient(from -30deg at 18px 100%, var(--yellow) 60deg, transparent 0) 36px 2px / 108px 26px repeat-x,
+    conic-gradient(from -30deg at 18px 100%, var(--blue) 60deg, transparent 0) 72px 2px / 108px 26px repeat-x,
+    conic-gradient(from -30deg at 18px 100%, var(--ink) 60deg, transparent 0) 0 2px / 36px 31px repeat-x,
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 12px) / 100% 2.5px no-repeat,
+    linear-gradient(var(--wood), var(--wood)) 0 100% / 100% 12px no-repeat;
 }
 .site-header .wrap {
   display: flex;
@@ -110,41 +131,71 @@ main.wrap { padding-top: 44px; padding-bottom: 80px; flex: 1 0 auto; width: 100%
 }
 
 .brand {
+  position: relative;
   display: inline-block;
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
+  font-family: var(--hand);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
   color: var(--ink);
   text-decoration: none;
   background: var(--yellow);
   border: var(--line);
-  border-radius: 12px;
+  border-radius: var(--wob);
   box-shadow: 3px 3px 0 var(--ink);
-  padding: 3px 14px 5px;
+  padding: 4px 18px 5px;
   transform: rotate(-3deg);
   transition: transform 0.15s;
 }
-.brand:hover { background: var(--yellow); transform: rotate(0deg) scale(1.04); }
+.brand:hover { background: var(--yellow); transform: rotate(2deg); }
+/* 名札を吊るす糸と、桃色の釘 */
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  transform: rotate(45deg);
+  z-index: -1;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -27px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 17px;
+  font-weight: 400;
 }
 .site-nav a {
   display: inline-block;
   color: var(--ink);
   text-decoration: none;
   line-height: 1.5;
-  padding: 5px 14px 6px;
+  padding: 4px 15px 5px;
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--wob);
   background: var(--bg);
   transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
 }
+.site-nav a:nth-child(even) { border-radius: var(--wob-2); }
 .site-nav a:hover {
   background: var(--blue-soft);
   transform: translate(-2px, -2px);
@@ -158,7 +209,7 @@ main.wrap { padding-top: 44px; padding-bottom: 80px; flex: 1 0 auto; width: 100%
 
 /* ---------------------------------------------------- 見出しと本文 */
 
-h1, h2, h3 { font-weight: 800; color: var(--ink); letter-spacing: 0; }
+h1, h2, h3 { font-family: var(--hand); font-weight: 400; color: var(--ink); letter-spacing: 0; }
 
 /* 見出しや札は約物を詰め、文節で折り返す */
 h1, h2, h3, .brand, .site-nav, .lead, .hero p, .work-kind, .btn, .bbs-submit,
@@ -174,11 +225,13 @@ p, li, td, .note-box, .empty { word-break: auto-phrase; }
 /* 見出しの下半分に黄色のマーカー */
 h1 {
   width: fit-content;
-  font-size: 32px;
+  font-size: 36px;
   line-height: 1.45;
   margin: 0 0 12px;
   padding: 0 4px;
   background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
+  transform: rotate(-1.2deg);
+  transform-origin: 0 100%;
 }
 
 /* 見出しは、色の付いた四角い札 + 太い点線。押せるもの（丸いボタン）とは形を分ける */
@@ -187,7 +240,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 21px;
+  font-size: 25px;
   line-height: 1.45;
   margin: 56px 0 20px;
 }
@@ -215,7 +268,7 @@ section:nth-of-type(3n+2) > h2::before { transform: rotate(8deg); border-radius:
 section:nth-of-type(3n) > h2::before { transform: rotate(45deg); border-radius: 3px; }
 
 h3 {
-  font-size: 17px;
+  font-size: 20px;
   margin: 32px 0 8px;
 }
 
@@ -236,8 +289,9 @@ hr { border: 0; border-top: 3px dashed var(--ink); margin: 48px 0; }
   display: inline-block;
   font-size: 13px;
   color: var(--muted);
+  background: var(--bg);
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--wob);
   padding: 1px 12px;
   margin: 4px 0 28px;
 }
@@ -258,25 +312,39 @@ code {
 
 /* ---------------------------------------------------- トップ */
 
+/* 壁に青いテープで留めたポスター */
 .hero {
   position: relative;
   padding: 34px 30px 30px;
   border: 3px solid var(--ink);
-  border-radius: 24px;
+  border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px;
   box-shadow: var(--shadow-big);
   background-color: var(--paper);
   background-image: radial-gradient(var(--blue) 1.6px, transparent 1.8px);
   background-size: 18px 18px;
-  overflow: hidden;
+  transform: rotate(-0.7deg);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 116px;
+  height: 28px;
+  margin-left: -58px;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 6px, transparent 6px 12px), var(--blue);
+  border: 2px solid var(--ink);
+  transform: rotate(-3deg);
 }
 .hero h1 {
-  font-size: 72px;
+  font-size: 84px;
   line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin: 0 0 22px;
+  letter-spacing: 0;
+  margin: 0 0 18px;
   padding: 0;
   background: none;
   text-shadow: 4px 4px 0 var(--pink);
+  transform: none;
 }
 /* ドットのハート。2 コマで跳ねる */
 .hero::after {
@@ -326,8 +394,10 @@ code {
   padding: 8px 18px 9px;
   background: var(--bg);
   border: var(--line);
-  border-radius: 16px;
-  font-weight: 800;
+  border-radius: var(--wob-2);
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 400;
   color: var(--ink);
 }
 .hero p::before,
@@ -344,19 +414,32 @@ code {
 
 /* ---------------------------------------------------- 作品の一覧 */
 
-.works { list-style: none; padding: 0; margin: 0; }
+/* 作品は、棚板の上に立てた箱 */
+.works { list-style: none; padding: 0 0 6px; margin: 0; }
 .work {
   position: relative;
-  margin: 0 0 22px;
+  margin: 0 0 36px;
   padding: 20px 22px 20px;
   background: var(--bg);
   border: var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--box);
   box-shadow: var(--shadow);
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.work:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-big); }
+.work:hover { transform: translateY(-3px) rotate(-0.5deg); box-shadow: var(--shadow); }
 .work::marker { content: none; }
+.work::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: calc(100% + 2.5px);
+  height: 13px;
+  background: var(--wood);
+  border: var(--line);
+  border-radius: 3px 5px 4px 6px;
+  box-shadow: 0 5px 0 var(--wood-line);
+}
 .work-kind {
   display: inline-block;
   font-size: 12.5px;
@@ -365,13 +448,13 @@ code {
   color: var(--ink);
   background: var(--blue-soft);
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--wob-2);
   padding: 1px 12px;
   margin: 0 0 8px;
 }
 .work-title {
-  font-size: 26px;
-  line-height: 1.4;
+  font-size: 31px;
+  line-height: 1.3;
   margin: 0 0 8px;
 }
 .work-title a { color: var(--ink); text-decoration: none; }
@@ -379,38 +462,40 @@ code {
 .work-title a:hover { background: none; color: var(--pink); }
 .work p:last-child { margin-bottom: 0; }
 
-/* まだ無いところは「工事中」 */
+/* まだ無いところは、からっぽの本棚 */
 .empty {
   position: relative;
-  color: var(--muted);
-  background: var(--bg);
-  border: 2.5px dashed var(--ink);
-  border-radius: var(--radius);
-  padding: 30px 20px 16px;
-  overflow: hidden;
+  color: var(--text);
+  background: var(--shelf-back);
+  border: var(--line);
+  border-radius: 8px 12px 9px 13px / 12px 8px 13px 9px;
+  box-shadow: inset 0 0 0 8px var(--wood), inset 0 0 0 10.5px var(--ink), var(--shadow);
+  padding: 96px 28px 26px;
 }
 .empty::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 12px;
-  background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--ink) 10px 20px);
+  left: 10.5px;
+  right: 10.5px;
+  top: 62px;
+  height: 14px;
+  background: var(--wood);
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
 }
 
 /* ---------------------------------------------------- ボタン */
 
 .btn {
   display: inline-block;
-  font-family: inherit;
-  font-size: 21px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 25px;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--ink);
   background: var(--pink);
   border: 3px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--pill);
   box-shadow: 5px 5px 0 var(--ink);
   padding: 13px 48px 14px;
   text-decoration: none;
@@ -426,13 +511,14 @@ code {
 
 /* ---------------------------------------------------- 画像 */
 
-figure { margin: 36px 0; }
+/* 画面写真は、木の額縁に入れて壁に掛ける */
+figure { margin: 50px 0; padding: 0 16px; }
 figure img {
   display: block;
   margin: 0 auto;
   border: 3px solid var(--ink);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-big);
+  border-radius: 3px;
+  box-shadow: 0 0 0 9px var(--wood), 0 0 0 11.5px var(--ink), 6px 6px 0 11.5px var(--ink);
 }
 figcaption {
   font-size: 13.5px;
@@ -443,17 +529,32 @@ figcaption {
 
 /* ---------------------------------------------------- 注記 */
 
+/* 桃色のテープで留めたメモ */
 .note-box {
+  position: relative;
   background: var(--yellow-soft);
   border: var(--line);
-  border-radius: var(--radius);
+  border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px;
   box-shadow: var(--shadow);
-  padding: 14px 18px;
+  padding: 20px 18px 14px;
   margin: 0 0 1.6em;
   font-size: 15px;
 }
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  width: 78px;
+  height: 22px;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 6px, transparent 6px 12px), var(--pink);
+  border: 2px solid var(--ink);
+  transform: rotate(-4deg);
+}
 .note-box strong { display: block; margin-bottom: 4px; font-size: 15.5px; }
 .note-box > :last-child { margin-bottom: 0; }
+/* 管理画面：見出しのすぐ下のメモは、上の桃色のテープが見出しに迫らないよう少し離す */
+h1 + section > .note-box:first-child { margin-top: 22px; }
 
 /* ---------------------------------------------------- 表 */
 
@@ -464,7 +565,7 @@ table {
   width: 100%;
   font-size: 15px;
   border: var(--line);
-  border-radius: 14px;
+  border-radius: var(--box);
   box-shadow: var(--shadow);
   overflow: hidden;
   background: var(--bg);
@@ -488,15 +589,52 @@ th {
 thead th { width: auto; background: var(--yellow); border-right: 0; }
 td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 
-/* 更新履歴 */
-.history { list-style: none; padding: 0; margin: 0; }
+/* このサイトについて：名刺 */
+.namecard { position: relative; max-width: 560px; padding-top: 14px; }
+.namecard::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 6px, transparent 6px 12px), var(--yellow);
+  border: 2px solid var(--ink);
+  transform: rotate(2deg);
+}
+.namecard th { background: var(--pink-soft); }
+
+/* 更新履歴：メモ帳 */
+.history {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  background: var(--bg);
+  border: var(--line);
+  border-radius: 6px 8px 14px 10px / 8px 6px 10px 14px;
+  box-shadow: var(--shadow);
+  padding: 34px 18px 6px;
+}
+.history::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 24px;
+  background: radial-gradient(circle, var(--ink) 0 3.5px, transparent 4px) 0 0 / 24px 24px repeat-x, var(--yellow);
+  border-bottom: var(--line);
+  border-radius: 4px 6px 0 0;
+}
 .history li {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 4px 16px;
   align-items: baseline;
   padding: 10px 0;
-  border-bottom: 2px dashed var(--rule);
+  border-bottom: 2px solid var(--rule-blue);
   margin: 0;
 }
 .history li::marker { content: none; }
@@ -515,18 +653,45 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 
 /* ---------------------------------------------------- カウンター */
 
+/* カウンター：置き時計 */
 .counter {
-  margin: 60px auto 0;
+  position: relative;
+  margin: 76px auto 14px;
   max-width: 440px;
   text-align: center;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 400;
   color: var(--ink);
   background: var(--pink-soft);
   border: var(--line);
-  border-radius: var(--radius);
+  border-radius: 26px 30px 22px 28px / 28px 22px 30px 24px;
   box-shadow: var(--shadow);
   padding: 16px 16px 14px;
+}
+.counter::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 96px;
+  height: 15px;
+  margin-left: -48px;
+  background: var(--yellow);
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 12px 14px 0 0;
+}
+.counter::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: -14px;
+  height: 12px;
+  border-left: 26px solid var(--ink);
+  border-right: 26px solid var(--ink);
+  border-radius: 0 0 8px 8px;
 }
 .counter .digits { display: block; margin: 8px 0 6px; white-space: nowrap; }
 .counter .digits span {
@@ -544,7 +709,7 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
   text-align: center;
   box-shadow: 2px 2px 0 var(--pink);
 }
-.counter .sub { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.counter .sub { display: block; margin-top: 8px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--muted); }
 
 /* ---------------------------------------------------- 掲示板 */
 
@@ -552,8 +717,9 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 .bbs-row { margin: 0 0 18px; }
 .bbs-row label {
   display: block;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 400;
   color: var(--ink);
   margin-bottom: 6px;
 }
@@ -562,7 +728,7 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 .bbs-row textarea {
   width: 100%;
   border: var(--line);
-  border-radius: 12px;
+  border-radius: var(--box);
   background: var(--bg);
   color: var(--text);
   font-family: inherit;
@@ -574,21 +740,27 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 }
 .bbs-row input:focus,
 .bbs-row textarea:focus { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 4px 4px 0 var(--blue); }
-.bbs-row textarea { resize: vertical; }
+/* 本文の欄は、罫線の入った便箋 */
+.bbs-row textarea {
+  resize: vertical;
+  background-image: repeating-linear-gradient(transparent 0 calc(1.8em - 2px), var(--rule-blue) calc(1.8em - 2px) 1.8em);
+  background-position: 0 6px;
+  background-attachment: local;
+}
 .bbs-row ::placeholder { color: var(--faint); }
 .bbs-count { font-size: 13px; color: var(--muted); margin: 4px 0 0; text-align: right; font-family: var(--dot); }
 .bbs-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .bbs-submit {
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 19px;
+  font-weight: 400;
   color: var(--ink);
   background: var(--blue);
   border: var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill);
   box-shadow: var(--shadow);
-  padding: 8px 30px 9px;
+  padding: 7px 30px 8px;
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
@@ -600,16 +772,52 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 .bbs-msg.ok { color: var(--ok); }
 .bbs-msg.ng { color: var(--ng); }
 
-/* 書き込みは吹き出しのカード */
+/* 書き込みは、コルクボードに留めた付箋 */
+#list {
+  background:
+    radial-gradient(var(--cork-dot) 1.3px, transparent 1.7px) 0 0 / 15px 15px,
+    radial-gradient(var(--cork-light) 1.3px, transparent 1.7px) 7px 9px / 19px 19px,
+    var(--cork);
+  border: var(--line);
+  border-radius: 8px 12px 9px 13px / 12px 8px 13px 9px;
+  box-shadow: inset 0 0 0 8px var(--wood), inset 0 0 0 10.5px var(--ink), var(--shadow);
+  padding: 34px 28px 14px;
+}
+#list > p {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--wob-2);
+  color: var(--muted);
+}
 .post {
   position: relative;
-  margin: 0 0 18px;
-  padding: 12px 18px 14px;
-  background: var(--bg);
-  border: var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  margin: 0 0 24px;
+  padding: 18px 16px 14px;
+  background: var(--yellow-soft);
+  border: 2px solid var(--ink);
+  border-radius: 3px 10px 4px 12px / 10px 4px 12px 3px;
+  box-shadow: 3px 3px 0 var(--ink);
 }
+.post::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  background: radial-gradient(circle at 35% 35%, #fff 0 2px, transparent 2.5px), var(--pink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+#list .post:nth-child(3n+1) { transform: rotate(-0.7deg); }
+#list .post:nth-child(3n+2) { background: var(--pink-soft); transform: rotate(0.6deg); }
+#list .post:nth-child(3n+2)::before { background-color: var(--blue); }
+#list .post:nth-child(3n) { background: var(--blue-soft); transform: rotate(-0.3deg); }
+#list .post:nth-child(3n)::before { background-color: var(--yellow); }
 .post-head { margin: 0 0 6px; font-size: 14px; line-height: 1.7; }
 .post-no {
   display: inline-block;
@@ -623,21 +831,22 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
   padding: 0 7px;
   margin-right: 8px;
 }
-.post-name { font-weight: 800; color: var(--ink); }
+.post-name { font-family: var(--hand); font-size: 17px; font-weight: 400; color: var(--ink); }
 .post-date { color: var(--muted); font-family: var(--dot); font-size: 14px; margin-left: 10px; }
 .post-body { margin: 0; word-break: break-word; }
 
-/* 管理画面 */
-.admin-post { background: var(--paper); }
+/* 管理画面（ピンもコルクも無い、ふつうの紙） */
+.admin-post { background: var(--paper); padding-top: 12px; }
+.admin-post::before { content: none; }
 .admin-actions { margin: 12px 0 0; }
 .admin-actions button {
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 15px;
+  font-weight: 400;
   color: var(--ink);
   background: var(--bg);
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--pill);
   box-shadow: 2px 2px 0 var(--ink);
   padding: 3px 16px 4px;
   margin: 0 8px 4px 0;
@@ -655,6 +864,11 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
   line-height: 2;
   letter-spacing: 0.02em;
   color: var(--text);
+  background: var(--bg);
+  border: var(--line);
+  border-radius: var(--box);
+  box-shadow: var(--shadow);
+  padding: 28px 30px;
 }
 .novel p { margin: 0; text-indent: 1em; }
 .novel p.gap { height: 2em; }
@@ -669,8 +883,9 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
   margin: 64px 0 0;
   padding-top: 24px;
   border-top: 3px dashed var(--ink);
-  font-size: 15px;
-  font-weight: 800;
+  font-family: var(--hand);
+  font-size: 17px;
+  font-weight: 400;
 }
 .chapter-nav a {
   display: inline-block;
@@ -678,7 +893,7 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
   text-decoration: none;
   background: var(--bg);
   border: var(--line);
-  border-radius: 999px;
+  border-radius: var(--wob);
   box-shadow: 3px 3px 0 var(--ink);
   padding: 6px 18px 7px;
   transition: transform 0.1s, box-shadow 0.1s;
@@ -687,14 +902,47 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 
 /* ---------------------------------------------------- フッタ */
 
+/* フッタ：木の床と、黄色いラグ */
 .site-footer {
   border-top: var(--line);
-  background: var(--yellow);
-  padding: 26px 0 40px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 14px / 100% 2.5px no-repeat,
+    linear-gradient(var(--bg), var(--bg)) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(180deg, var(--wood) 0 40px, var(--wood-line) 40px 42px, var(--wood-2) 42px 82px, var(--wood-line) 82px 84px);
+  padding: 44px 0 40px;
   font-size: 13.5px;
   color: var(--ink);
 }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-weight: 800; }
+.site-footer nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 16px 24px;
+  font-family: var(--hand);
+  font-size: 16.5px;
+  font-weight: 400;
+  background: var(--yellow);
+  border: var(--line);
+  border-radius: 16px 20px 15px 21px / 20px 15px 21px 16px;
+  outline: 2px dashed var(--ink);
+  outline-offset: -8px;
+}
+/* ラグの両端の房 */
+.site-footer nav::before,
+.site-footer nav::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 9px;
+  background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 6px);
+}
+.site-footer nav::before { left: -11px; }
+.site-footer nav::after { right: -11px; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { background: var(--bg); text-decoration: underline; text-decoration-color: var(--pink); }
 .site-footer p { margin: 0; }
@@ -704,25 +952,30 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 @media (max-width: 560px) {
   body { font-size: 16px; line-height: 1.85; }
   .wrap { padding: 0 16px; }
-  .site-header { padding: 16px 0 14px; }
+  .site-header { padding: 52px 0 26px; }
   .site-header .wrap { gap: 12px; }
-  .brand { font-size: 21px; }
-  .site-nav { gap: 6px; font-size: 13.5px; }
-  .site-nav a { padding: 3px 11px 4px; }
+  .brand { font-size: 27px; }
+  .site-nav { gap: 6px; font-size: 16px; }
   main.wrap { padding-top: 32px; padding-bottom: 60px; }
-  h1 { font-size: 26px; }
-  h2 { font-size: 19px; margin-top: 46px; gap: 10px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 23px; margin-top: 46px; gap: 10px; }
   h2::before { width: 18px; height: 18px; }
-  .hero { padding: 26px 20px 24px; border-radius: 20px; }
-  .hero h1 { font-size: 48px; }
+  .hero { padding: 26px 20px 24px; }
+  .hero h1 { font-size: 60px; }
   .hero::after { --hs: 0.5; top: 24px; left: calc(100% - 74px); }
-  .hero p { font-size: 15px; padding: 7px 14px 8px; }
+  .hero p { font-size: 16.5px; padding: 7px 14px 8px; }
   .work { padding: 16px 16px 18px; }
-  .work-title { font-size: 23px; }
+  .work::after { left: -9px; right: -9px; }
+  .work-title { font-size: 28px; }
+  .empty { padding: 92px 24px 22px; }
   .history li { grid-template-columns: 1fr; padding: 10px 0 12px; }
+  .counter { font-size: 17px; }
   .counter .digits span { width: 25px; font-size: 21px; }
-  .novel { font-size: 17px; }
-  .btn { font-size: 19px; padding: 12px 40px 13px; }
+  #list { padding: 30px 20px 10px; }
+  .novel { font-size: 17px; padding: 22px 18px; }
+  .btn { font-size: 23px; padding: 12px 40px 13px; }
+  .site-footer nav { padding: 12px 20px; font-size: 16px; }
+  figure { padding: 0 14px; }
 }
 
 /* ---------------------------------------------------- 点検のあとの直し（2026-11-04） */
@@ -738,8 +991,14 @@ td.num { text-align: right; white-space: nowrap; font-family: var(--dot); }
 
 @media (max-width: 560px) {
   /* 指で押しやすい高さに */
-  .site-nav a { padding: 7px 13px 8px; }
+  .site-nav a { padding: 6px 13px 7px; }
   .site-footer nav a { display: inline-block; padding: 6px 0; }
   .admin-actions button { padding: 8px 18px 9px; margin: 0 10px 8px 0; }
   #stats th, #stats td { padding: 8px 10px; }
+}
+
+/* ---------------------------------------------------- 動きを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
