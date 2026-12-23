@@ -34,7 +34,8 @@ johukku はこのリポジトリを、自宅のデスクトップ PC と、外�
 
 ## 触る前に知っておくこと
 
-- **ゲーム本体 `public/games/0500/play/index.html`** は、デスクトップ PC の `C:\自由\〇五〇〇` で作っている物の写し。
+- **ゲーム本体 `public/games/0500/play/index.html` と `public/games/genjo/play/index.html`** は、デスクトップ PC の
+  `C:\自由\〇五〇〇`・`C:\自由\genjo` で作っている物の写し。
   手で直さない。差し替えはデスクトップで行い、紹介ページ `public/games/0500/index.html` の版と日付も一緒に直す。
 - **プライバシーポリシー `public/privacy/index.html`** は、サイトが実際にすることと一字一句合わせてある
   （何を保存するか、どのくらい残すか、Cookie、外へ何を送るか）。外部のサービス（フォント・解析・広告など）を足す・外す、

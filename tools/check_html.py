@@ -16,8 +16,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-GAME = "games/0500/play/index.html"          # ゲーム本体。別の場所で作った物の写しなので見ない
-NO_ADS = {"admin/index.html", GAME}           # 広告のタグを入れないページ
+# ゲーム本体。別の場所（デスクトップの C:\自由）で作った物の写しなので見ない
+GAMES = {"games/0500/play/index.html", "games/genjo/play/index.html"}
+NO_ADS = {"admin/index.html"} | GAMES          # 広告のタグを入れないページ
 FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap"
 ADS = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -52,7 +53,7 @@ def join_ja_lines(src):
 
 if "--fix" in sys.argv:
     for path in sorted(PUBLIC.rglob("*.html")):
-        if path.relative_to(PUBLIC).as_posix() == GAME:
+        if path.relative_to(PUBLIC).as_posix() in GAMES:
             continue
         src = io.open(path, encoding="utf-8", newline="").read()
         fixed = join_ja_lines(src)
@@ -89,7 +90,7 @@ class Tags(HTMLParser):
 problems = 0
 for path in sorted(PUBLIC.rglob("*.html")):
     rel = path.relative_to(PUBLIC).as_posix()
-    if rel == GAME:
+    if rel in GAMES:
         continue
     src = io.open(path, encoding="utf-8").read()
     errs = []
@@ -128,12 +129,13 @@ for path in sorted(PUBLIC.rglob("*.html")):
     else:
         print("OK", rel)
 
-game = PUBLIC / GAME
-if game.exists():
-    g = io.open(game, encoding="utf-8").read()
-    if "fonts.googleapis.com" in g or ADS in g:
-        problems += 1
-        print("NG", GAME, "  ゲーム本体に Google Fonts か広告のタグが入っている")
+for g_rel in sorted(GAMES):
+    game = PUBLIC / g_rel
+    if game.exists():
+        g = io.open(game, encoding="utf-8").read()
+        if "fonts.googleapis.com" in g or ADS in g:
+            problems += 1
+            print("NG", g_rel, "  ゲーム本体に Google Fonts か広告のタグが入っている")
 
 print("\n問題のあるファイル: {} 件".format(problems))
 sys.exit(1 if problems else 0)
