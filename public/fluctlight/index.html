@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フラクトライト｜johukku</title>
+<meta name="description" content="自分で思いやりを捨てられる存在が、それでも思いやりを保つか。小さな人工生命を育てて調べている研究「フラクトライト」の紹介です。">
+<link rel="canonical" href="https://johukku.com/fluctlight/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="johukku">
+<meta property="og:title" content="フラクトライト｜johukku">
+<meta property="og:description" content="自分で思いやりを捨てられる存在が、それでも思いやりを保つか。小さな人工生命を育てて調べている研究「フラクトライト」の紹介です。">
+<meta property="og:url" content="https://johukku.com/fluctlight/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e0b26">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/scene.js"></script>
+</head>
+<body class="t-lab">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">johukku</a>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="/games/">ゲーム</a>
+      <a href="/novels/">小説</a>
+      <a href="/fluctlight/" aria-current="page">フラクトライト</a>
+      <a href="/bbs/">掲示板</a>
+      <a href="/about/">このサイト</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="light">
+    <canvas data-scene="light" aria-hidden="true"></canvas>
+    <div class="wide">
+      <h1>フラクトライト</h1>
+      <p class="lead">自分で思いやりを捨てられる存在が、それでも思いやりを保つか。</p>
+      <div class="play">
+        <a class="btn" href="https://github.com/johukku/fluctlight-lab" rel="noopener">GitHub で読む</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+  <section>
+    <h2>何を調べているか</h2>
+    <p>飢えた個体のそばに、もう一体、食べ物に困っている個体がいます。相手を気にかけるほど、自分の取り分を譲ってしまいます。自分を書き換えて、相手の空腹を気にせずに済むとしたら、どうするでしょうか。</p>
+    <p>フラクトライト（Fluctlight Lab）は、この問いを小さな人工生命で調べる研究です。コンピューターの中の世界で、食べ、学び、死ぬ個体を育てています。繁殖と進化はこれからです。</p>
+    <p>もう一つ、好奇心についても同じことを問います。知ろうとする気持ちを消せば生き残りやすくなるとき、それでも世界を知ろうとするでしょうか。</p>
+    <p>どちらの問いにも、まだ答えは出ていません。今は、個体が経験から何を学べるのかを一つずつ確かめている段階です。</p>
+  </section>
+
+  <section>
+    <h2>個体になってみる</h2>
+    <p>餌の多い場所は、左か右のどちらかです。たまに入れ替わります。昨日と違ったとき、たまたまなのか、世界が変わったのか。それは、どんな世界に生まれたかで決まります。</p>
+    <p>三つの世界のどれかに入ります。6日分の記録を見てから、30日分を当ててください。</p>
+
+    <div class="guess" id="guess">
+      <div class="guess-days" aria-hidden="true">
+        <span>左</span><div class="guess-row" id="row-l"></div>
+        <span>右</span><div class="guess-row" id="row-r"></div>
+      </div>
+      <div id="play-area">
+        <p class="guess-ask" id="ask">今日、餌が多いのはどっち？</p>
+        <div class="guess-buttons">
+          <button type="button" id="pick-l">左</button>
+          <button type="button" id="pick-r">右</button>
+        </div>
+      </div>
+      <p class="guess-score" id="score" role="status"></p>
+      <div class="guess-result" id="result" hidden></div>
+    </div>
+    <p class="small muted">実験21の三つの世界から、変わり方の規則だけを写した遊びです。実際の実験では、個体は身体と蓄えを持ち、食べた結果から学びます。選んだ内容は保存も送信もしません。</p>
+  </section>
+
+  <section>
+    <h2>実験21で分かったこと</h2>
+    <p>同じ三つの世界で個体を育てると、同じ「いつもと違う」が、世界によって逆の意味になりました。数え方は教えていません。食べた結果だけから、そうなりました。</p>
+
+    <h3>個体が学んだ重み</h3>
+    <ul class="legend">
+      <li style="--c:var(--s1)">一度だけ違った後</li>
+      <li style="--c:var(--s2)">二度続けて違った後</li>
+    </ul>
+    <table class="weights">
+      <thead><tr><th>育った世界</th><th>← 古いほうを信じる　／　新しいほうを信じる →</th></tr></thead>
+      <tbody>
+        <tr><th>A　たまの例外</th><td>
+          <span class="bar neg one" style="--v:.385"><i></i><b>−0.50</b></span>
+          <span class="bar pos two" style="--v:.108"><i></i><b>+0.14</b></span>
+        </td></tr>
+        <tr><th>B　本当の変化</th><td>
+          <span class="bar pos one" style="--v:.7"><i></i><b>+0.91</b></span>
+          <span class="bar pos two" style="--v:.446"><i></i><b>+0.58</b></span>
+        </td></tr>
+        <tr><th>C　二期ずつの変化</th><td>
+          <span class="bar pos one" style="--v:.915"><i></i><b>+1.19</b></span>
+          <span class="bar neg two" style="--v:.431"><i></i><b>−0.56</b></span>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li>異変の意味を学んだ個体は、直前の結果だけを信じる個体より、一生で4.8%多く食べました。最後まで生き残った割合は、82%から88%に増えました。</li>
+      <li>ただし、今日の餌を一口食べて確かめられるなら、その記憶は要りませんでした。一口食べて確かめるだけの個体のほうが、もっと多く食べています。</li>
+      <li>「一度」と「二度」を見分ける目は、研究者が与えています。個体が学んだのは、その意味だけです。</li>
+    </ul>
+    <p>8,192組で確かめた、2026年12月24日時点の結果です。<a href="https://github.com/johukku/fluctlight-lab/blob/main/docs/RESULTS.md#anomaly" rel="noopener">詳しい結果と限界</a></p>
+  </section>
+
+  <section>
+    <h2>ここまでの道のり</h2>
+    <ol class="log">
+      <li><span>実験05</span><p>一体が自分で進路を選ぶようになりました。経験で選び方は変わりましたが、食べる量が増えるという予想は、追加の30世界で支持されませんでした。</p></li>
+      <li><span>実験17</span><p>餌の多い場所を入れ替えると、新しい餌場へ通う回数が増えました。それでも、終わりまでよく選ばれたのは以前の餌場でした。</p></li>
+      <li><span>実験19</span><p>先を見積もる方法と、計算しない簡単な方法の成績が同じでした。先を見ることの価値は、この実験では示せていません。</p></li>
+      <li><span>実験20</span><p>すぐ次に得になるほうを選んでも、世界の変わり方によっては、長い目で見ると損をしました。</p></li>
+      <li><span>実験21</span><p>同じ驚きの意味が、育った世界によって分かれました。</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>もっと読む</h2>
+    <p>外れた予想や、後から取り下げた説明も、消さずに公開しています。</p>
+    <ul>
+      <li><a href="https://github.com/johukku/fluctlight-lab" rel="noopener">リポジトリの入口</a>　今の実験と、これまでの実験</li>
+      <li><a href="https://github.com/johukku/fluctlight-lab/blob/main/RESEARCH_DIRECTIVE.md" rel="noopener">研究方針</a>　始めた理由と、「思いやり」をどう決めたか</li>
+      <li><a href="https://github.com/johukku/fluctlight-lab/blob/main/docs/ROADMAP.md" rel="noopener">ロードマップ</a>　何を、どの順番で確かめるか</li>
+      <li><a href="https://github.com/johukku/fluctlight-lab/blob/main/docs/REPRODUCE.md" rel="noopener">再現手順</a>　手元で同じ実験を動かす方法</li>
+    </ul>
+  </section>
+  </div>
+
+<script>
+(function () {
+  var FIRST = 6, DAYS = 36;
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [$("row-l"), $("row-r")], days, day, hits, lazy, once, newer, world;
+
+  // 三つの世界。どれも、隣り合う日で入れ替わる割合は約 19%（実験21の規則）
+  var WORLDS = {
+    A: { text: "世界Aでした。たまに例外の日があるだけで、たいてい元に戻る世界です。",
+         learned: "実験の個体は、この世界で育つと、一度だけ違った後は古いほうを信じるようになりました。",
+         make: function (n) {
+           var base = coin(), out = [];
+           while (out.length < n) {
+             if (Math.random() < 0.02) base = 1 - base;
+             out.push(Math.random() < 0.1 ? 1 - base : base);
+           }
+           return out;
+         } },
+    B: { text: "世界Bでした。一度変わると、たいていそのまま続く世界です。",
+         learned: "実験の個体は、この世界で育つと、一度だけ違った後は新しいほうを信じるようになりました。",
+         make: function (n) {
+           var s = coin(), out = [];
+           while (out.length < n) { if (Math.random() < 0.1928) s = 1 - s; out.push(s); }
+           return out;
+         } },
+    C: { text: "世界Cでした。変わると必ず2日は続き、たいてい2日で終わる世界です。",
+         learned: "実験の個体は、この世界で育つと、一度なら新しいほうを、二度続いたら古いほうを信じるようになりました。",
+         make: function (n) {
+           var s = coin(), out = [], run, i;
+           while (out.length < n + 400) {
+             run = 2;
+             if (Math.random() >= 0.8) do run++; while (Math.random() >= 1 / 15.9);
+             for (i = 0; i < run; i++) out.push(s);
+             s = 1 - s;
+           }
+           i = 200 + Math.floor(Math.random() * 200);  // 途中の日から始める
+           return out.slice(i, i + n);
+         } }
+  };
+  function coin() { return Math.random() < 0.5 ? 0 : 1; }
+
+  function mark(i, cls) { rows[days[i]].children[i].className = cls; }
+
+  function begin() {
+    world = "ABC"[Math.floor(Math.random() * 3)];
+    days = WORLDS[world].make(DAYS);
+    day = FIRST; hits = lazy = once = newer = 0;
+    rows.forEach(function (r) { r.innerHTML = new Array(DAYS + 1).join("<i></i>"); });
+    for (var i = 0; i < FIRST; i++) mark(i, "on");
+    $("play-area").hidden = false;
+    $("result").hidden = true;
+    $("score").textContent = "昨日は" + "左右"[days[FIRST - 1]] + "でした。";
+  }
+
+  function pick(side) {
+    if (day >= DAYS) return;
+    var a = days[day - 1], b = days[day - 2], c = days[day - 3];
+    if (a !== b && b === c) { once++; if (side === a) newer++; }     // 一度だけ違った日の翌日
+    var ok = side === days[day];
+    if (ok) hits++;
+    if (days[day] === a) lazy++;
+    mark(day, ok ? "hit" : "miss");
+    day++;
+    $("score").textContent = (ok ? "当たり。" : "外れ。") + "今日は" + "左右"[days[day - 1]] + "でした。　" + (day - FIRST) + "日中 " + hits + "日的中";
+    if (day === DAYS) finish();
+  }
+
+  function finish() {
+    var w = WORLDS[world], n = DAYS - FIRST;
+    $("play-area").hidden = true;
+    $("result").innerHTML =
+      "<p><strong>" + w.text + "</strong></p>" +
+      "<p>あなたは" + n + "日中" + hits + "日当てました。いつも「昨日と同じ」と答えると、" + lazy + "日当たる並びでした。</p>" +
+      (once ? "<p>一度だけ違った日の翌日は" + once + "回あり、あなたはそのうち" + newer + "回、新しいほうを選びました。</p>" : "") +
+      "<p>" + w.learned + "</p>" +
+      '<div class="guess-buttons"><button type="button" id="again">もう一度</button></div>';
+    $("result").hidden = false;
+    $("again").addEventListener("click", function () { begin(); $("pick-l").focus(); });
+    $("again").focus({ preventScroll: true });
+  }
+
+  $("pick-l").addEventListener("click", function () { pick(0); });
+  $("pick-r").addEventListener("click", function () { pick(1); });
+  begin();
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="サイト内">
+      <a href="/">トップ</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/novels/">小説</a>
+      <a href="/fluctlight/">フラクトライト</a>
+      <a href="/bbs/">掲示板</a>
+      <a href="/about/">このサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </nav>
+    <p>&copy; 2026 johukku</p>
+  </div>
+</footer>
+
+</body>
+</html>

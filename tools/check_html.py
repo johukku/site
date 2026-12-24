@@ -19,7 +19,7 @@ PUBLIC = Path(__file__).resolve().parent.parent / "public"
 # ゲーム本体。別の場所（デスクトップの C:\自由）で作った物の写しなので見ない
 GAMES = {"games/0500/play/index.html", "games/genjo/play/index.html"}
 NO_ADS = {"admin/index.html"} | GAMES          # 広告のタグを入れないページ
-FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap"
 ADS = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 JA = r"[^\x00-\x7F]"

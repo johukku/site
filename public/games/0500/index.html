@@ -14,17 +14,18 @@
 <meta property="og:image" content="https://johukku.com/assets/0500.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0e0c">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/scene.js"></script>
 </head>
-<body>
+<body class="t-0500">
 
 <header class="site-header">
   <div class="wrap">
@@ -32,25 +33,28 @@
     <nav class="site-nav" aria-label="サイト内">
       <a href="/games/" aria-current="page">ゲーム</a>
       <a href="/novels/">小説</a>
+      <a href="/fluctlight/">フラクトライト</a>
       <a href="/bbs/">掲示板</a>
-      <a href="/about/">このサイトについて</a>
+      <a href="/about/">このサイト</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <h1>〇五〇〇</h1>
-  <p class="lead">マルゴーマルマル</p>
-
-  <div class="play">
-    <a class="btn" href="/games/0500/play/">遊ぶ</a>
-    <p class="note">音が出ます。画面いっぱいに開きます。</p>
+<main>
+  <div class="night">
+    <canvas data-scene="searchlight" aria-hidden="true"></canvas>
+    <div class="wide">
+      <h1>〇五〇〇</h1>
+      <p class="lead">マルゴーマルマル</p>
+      <div class="play">
+        <a class="btn" href="/games/0500/play/">遊ぶ</a>
+        <p class="note">音が出ます。画面いっぱいに開きます。</p>
+      </div>
+    </div>
   </div>
 
-  <figure>
-    <img src="/assets/0500.png" width="390" height="844" alt="〇五〇〇 の画面。観測所の地図と、五人の兵の札が並んでいる">
-  </figure>
-
+  <div class="wide side">
+  <div>
   <section>
     <h2>どんなゲームか</h2>
     <p>
@@ -111,6 +115,11 @@
   <div class="play">
     <a class="btn" href="/games/0500/play/">遊ぶ</a>
   </div>
+  </div>
+  <figure>
+    <img src="/assets/0500.png" width="390" height="844" alt="〇五〇〇 の画面。観測所の地図と、五人の兵の札が並んでいる">
+  </figure>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -119,6 +128,7 @@
       <a href="/">トップ</a>
       <a href="/games/">ゲーム</a>
       <a href="/novels/">小説</a>
+      <a href="/fluctlight/">フラクトライト</a>
       <a href="/bbs/">掲示板</a>
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>

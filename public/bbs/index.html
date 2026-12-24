@@ -13,17 +13,17 @@
 <meta property="og:url" content="https://johukku.com/bbs/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#cdd1d0">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="t-bbs">
 
 <header class="site-header">
   <div class="wrap">
@@ -31,21 +31,27 @@
     <nav class="site-nav" aria-label="サイト内">
       <a href="/games/">ゲーム</a>
       <a href="/novels/">小説</a>
+      <a href="/fluctlight/">フラクトライト</a>
       <a href="/bbs/" aria-current="page">掲示板</a>
-      <a href="/about/">このサイトについて</a>
+      <a href="/about/">このサイト</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <h1>掲示板</h1>
-  <p class="lead">感想でも、ひとことでも。</p>
+<main>
+  <div class="led">
+    <div class="led-in">
+      <h1>掲示板</h1>
+      <time id="clock" aria-hidden="true"></time>
+    </div>
+    <div class="led-run"><p>感想でも、ひとことでも。書き込むとすぐに表示されます。</p></div>
+  </div>
+  <div class="wrap">
 
   <section>
     <h2>書き込む</h2>
     <div class="note-box">
       <strong>書き込むとすぐに表示されます</strong>誰でも自由に書き込めます。お名前と本文はそのまま公開されるので、本名や連絡先は書かないでください。URL を含む投稿と、3 分以内の続けての投稿はできません。決まりに合わない書き込みは、予告なく非公開にしたり削除したりすることがあります（<a href="/privacy/">プライバシーポリシー</a>の「掲示板について」）。
-      URL を含む投稿は受け付けていません。
     </div>
 
     <form id="post-form" class="bbs-form" autocomplete="off">
@@ -75,6 +81,7 @@
     <h2>書き込み</h2>
     <div id="list"><p class="muted small">読み込み中...</p></div>
   </section>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -83,6 +90,7 @@
       <a href="/">トップ</a>
       <a href="/games/">ゲーム</a>
       <a href="/novels/">小説</a>
+      <a href="/fluctlight/">フラクトライト</a>
       <a href="/bbs/">掲示板</a>
       <a href="/about/">このサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
@@ -177,6 +185,14 @@
       })
       .finally(function () { btn.disabled = false; });
   });
+
+  // 電光掲示板の時計（見ている人の端末の時刻）
+  function tick() {
+    var d = new Date();
+    document.getElementById("clock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 5000);
 
   load();
 })();
