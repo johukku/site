@@ -1,5 +1,7 @@
 /* 動く背景。<canvas data-scene="wordmark | searchlight | light"> に描く。
-   画面に見えているあいだだけ動く。「動きを減らす」設定では、止まった絵を 1 枚だけ描く。
+   軽くするための決まり：画面に見えているあいだだけ動く。描く回数は 1 秒 30 回まで（題字は 60 回まで）。
+   題字は、点が落ち着いたら止まる。入口（.door）の絵は、マウスが乗っているあいだだけ動く。
+   「動きを減らす」設定では、止まった絵を 1 枚だけ描く。
    通信も保存もしない。 */
 (function () {
   "use strict";
@@ -18,9 +20,16 @@
 
   /* ---- 題字：点でできた johukku。指やマウスが近づくと散り、離れると戻る ---- */
   function wordmark() {
-    var pts = [], step = 6;
+    var pts = [], step = 6, black, red;
+    function dot(color, size) {
+      var c = document.createElement("canvas"), g = c.getContext("2d");
+      c.width = c.height = size;
+      g.fillStyle = color; g.beginPath(); g.arc(size / 2, size / 2, size / 2 - 0.5, 0, TAU); g.fill();
+      return c;
+    }
     return {
-      resize: function (w, h) {
+      fps: 60,
+      resize: function (w, h, dpr) {
         var c = document.createElement("canvas"), g;
         c.width = Math.ceil(w); c.height = Math.ceil(h);
         g = c.getContext("2d", { willReadFrequently: true });
@@ -34,6 +43,7 @@
         g.fillText("johukku", (w + m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, h * 0.47 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
         var px = g.getImageData(0, 0, c.width, c.height).data, r = rng(7);
         step = Math.max(3.4, Math.min(7.5, size / 46));
+        black = dot("#0d0f12", Math.ceil(step * dpr)); red = dot("#f03a12", Math.ceil(step * dpr));
         pts = [];
         for (var y = step / 2; y < h; y += step) {
           for (var x = step / 2; x < w; x += step) {
@@ -45,7 +55,7 @@
       },
       draw: function (g, w, h, t, p) {
         g.clearRect(0, 0, w, h);
-        var reach = Math.max(70, w * 0.085), hot = new Path2D(), cool = new Path2D();
+        var reach = Math.max(70, w * 0.085), moving = false;
         for (var i = 0; i < pts.length; i++) {
           var q = pts[i];
           if (!still) {
@@ -58,13 +68,11 @@
             q.x += q.vx; q.y += q.vy;
           }
           var off = Math.abs(q.x - q.hx) + Math.abs(q.y - q.hy);
-          var wave = still ? 0.9 : 0.8 + 0.2 * Math.sin(q.hx * 0.011 + q.hy * 0.006 - t * 1.5);
-          var r = step * 0.5 * wave, path = off > step * 1.6 ? hot : cool;
-          path.moveTo(q.x + r, q.y);
-          path.arc(q.x, q.y, r, 0, TAU);
+          if (Math.abs(q.vx) + Math.abs(q.vy) > 0.02) moving = true;
+          var r = step * (0.4 + 0.08 * Math.sin(q.hx * 0.011 + q.hy * 0.006));
+          g.drawImage(off > step * 1.6 ? red : black, q.x - r, q.y - r, r * 2, r * 2);
         }
-        g.fillStyle = "#0d0f12"; g.fill(cool);
-        g.fillStyle = "#f03a12"; g.fill(hot);
+        return moving;      // false なら、次に触られるまで描くのをやめる
       }
     };
   }
@@ -194,12 +202,13 @@
       g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
     }
     return {
+      sharp: 1.25,          // ぼやけた光なので、細かく描かなくてよい
       resize: function (w) {
         var r = rng(21), k = w < 700 ? 0.55 : 1;
-        big = cloud(Math.round(1500 * k), r);
-        small = cloud(Math.round(320 * k), r);
+        big = cloud(Math.round(900 * k), r);
+        small = cloud(Math.round(200 * k), r);
         gift = [];
-        for (var i = 0; i < 90 * k; i++) gift.push({ p: r(), v: 0.07 + r() * 0.08, o: (r() - 0.5) * 2, f: r() * TAU });
+        for (var i = 0; i < 70 * k; i++) gift.push({ p: r(), v: 0.07 + r() * 0.08, o: (r() - 0.5) * 2, f: r() * TAU });
       },
       draw: function (g, w, h, t, p) {
         if (still) t = 9;
@@ -215,8 +224,8 @@
         halo(g, ax, ay, R * 1.75, "96,70,200", 0.42);
         halo(g, ax, ay, R * 0.75, "255,190,140", 0.34 - give * 0.12);
         halo(g, bx, by, R * 0.8, "110,90,220", 0.12 + give * 0.3);
-        paint(g, big, ax, ay, R * (1.04 - give * 0.09), t, 1.05, narrow ? 3 : 4.2);
-        paint(g, small, bx, by, R * (0.25 + give * 0.06), t * 1.2, 0.3 + give * 0.75, narrow ? 2.4 : 3.2);
+        paint(g, big, ax, ay, R * (1.04 - give * 0.09), t, 1.25, narrow ? 3.6 : 5);
+        paint(g, small, bx, by, R * (0.25 + give * 0.06), t * 1.2, 0.35 + give * 0.85, narrow ? 2.8 : 3.8);
         for (var i = 0; i < gift.length; i++) {
           var q = gift[i], u = (q.p + t * q.v) % 1, e = u * u * (3 - 2 * u);
           var x = ax + (bx - ax) * e, y = ay + (by - ay) * e - Math.sin(u * Math.PI) * R * (0.22 + q.o * 0.16);
@@ -234,22 +243,24 @@
   function start(canvas) {
     var make = scenes[canvas.dataset.scene], g = canvas.getContext("2d");
     if (!make || !g) return;
-    var scene = make(), w = 0, h = 0, dpr = 1, seen = false, raf = 0, clock = 0, last = 0;
-    var p = { on: false, x: 0, y: 0 }, host = canvas.parentElement;
+    var scene = make(), w = 0, h = 0, dpr = 1, seen = false, raf = 0, timer = 0, clock = 0, last = 0;
+    var p = { on: false, x: 0, y: 0 }, host = canvas.parentElement, gap = 1000 / (scene.fps || 30);
+    var door = canvas.closest(".door"), hover = false;
 
     function frame(now) {
       raf = 0;
       clock += Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
-      scene.draw(g, w, h, clock, p);
-      if (seen && !still) raf = requestAnimationFrame(frame);
+      var more = scene.draw(g, w, h, clock, p) !== false;
+      if (more && seen && !still && (!door || hover)) timer = setTimeout(next, gap - 7);
     }
-    function wake() { if (!raf && w) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function next() { timer = 0; raf = requestAnimationFrame(frame); }
+    function wake() { if (!raf && !timer && w) { last = performance.now(); next(); } }
     function resize() {
       var nw = canvas.clientWidth, nh = canvas.clientHeight;
       if (!nw || !nh || (nw === w && nh === h)) return;
       w = nw; h = nh;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(scene.sharp || 2, window.devicePixelRatio || 1);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       scene.resize(w, h, dpr);
@@ -258,11 +269,17 @@
     function move(e) {
       var b = canvas.getBoundingClientRect();
       p.x = e.clientX - b.left; p.y = e.clientY - b.top; p.on = true;
+      if (seen && !still) wake();
     }
     host.addEventListener("pointermove", move);
     host.addEventListener("pointerdown", move);
     ["pointerleave", "pointercancel"].forEach(function (n) { host.addEventListener(n, function () { p.on = false; }); });
     host.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") p.on = false; });
+
+    if (door) {
+      door.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !still) { hover = true; wake(); } });
+      door.addEventListener("pointerleave", function () { hover = false; });
+    }
 
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(function (es) {

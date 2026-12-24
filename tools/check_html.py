@@ -3,9 +3,11 @@
 - タグの閉じ忘れ・id の重複
 - 日本語の文の途中の改行（ブラウザが空白として出すので、句点の後ろなどに空きができる）
 - <head> の読み込み（共通の CSS・Google Fonts・広告のタグ）が決まりどおりか
+- style.css と scene.js の ?v= が、いまの中身と合っているか（合っていないと、前に来た人に最大 4 時間、古い版が出る）
 使い方: python tools/check_html.py         見るだけ
-        python tools/check_html.py --fix   日本語の途中の改行を詰めてから見る（<script> などの中は触らない）
+        python tools/check_html.py --fix   日本語の途中の改行を詰め、?v= を合わせてから見る（<script> などの中は触らない）
 リポジトリのどこから動かしてもよい。"""
+import hashlib
 import io
 import re
 import sys
@@ -19,9 +21,13 @@ PUBLIC = Path(__file__).resolve().parent.parent / "public"
 # ゲーム本体。別の場所（デスクトップの C:\自由）で作った物の写しなので見ない
 GAMES = {"games/0500/play/index.html", "games/genjo/play/index.html"}
 NO_ADS = {"admin/index.html"} | GAMES          # 広告のタグを入れないページ
-FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;700;800&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=DotGothic16&family=LINE+Seed+JP:wght@400;800&display=swap"
 ADS = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+# ?v= は中身から決まる。改行の違いでは変わらない
+VER = {n: hashlib.md5((PUBLIC / "assets" / n).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+       for n in ("style.css", "scene.js")}
+ASSET = re.compile(r'"/assets/(style\.css|scene\.js)(\?v=\w*)?"')
 JA = r"[^\x00-\x7F]"
 JA_BREAK = re.compile(r"(?<=" + JA + r")\n[ \t]*(?=" + JA + r")")
 PROTECT = re.compile(r"<(script|style|pre|textarea)\b.*?</\1>", re.S | re.I)
@@ -56,10 +62,10 @@ if "--fix" in sys.argv:
         if path.relative_to(PUBLIC).as_posix() in GAMES:
             continue
         src = io.open(path, encoding="utf-8", newline="").read()
-        fixed = join_ja_lines(src)
+        fixed = ASSET.sub(lambda m: '"/assets/{}?v={}"'.format(m[1], VER[m[1]]), join_ja_lines(src))
         if fixed != src:
             io.open(path, "w", encoding="utf-8", newline="").write(fixed)
-            print("詰めた", path.relative_to(PUBLIC).as_posix())
+            print("直した", path.relative_to(PUBLIC).as_posix())
     print()
 
 
@@ -109,11 +115,13 @@ for path in sorted(PUBLIC.rglob("*.html")):
             line, body[max(0, m.start() - 8):m.start()], body[m.end():m.end() + 8]))
 
     head = src.split("</head>")[0]
-    if head.count('href="/assets/style.css"') != 1:
+    if head.count('href="/assets/style.css') != 1:
         errs.append("<head> に /assets/style.css が 1 回ではない")
+    if any(m[2] != "?v=" + VER[m[1]] for m in ASSET.finditer(src)):
+        errs.append("style.css か scene.js の ?v= が古い（--fix で直る）")
     if head.count(FONTS) != 1:
         errs.append("<head> に Google Fonts の読み込みが 1 回ではない（URL が決まりと違う可能性）")
-    elif head.index(FONTS) > head.index('href="/assets/style.css"'):
+    elif head.index(FONTS) > head.find('href="/assets/style.css'):
         errs.append("Google Fonts は /assets/style.css より前に読み込む")
     if rel in NO_ADS:
         if ADS in src:
