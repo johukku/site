@@ -53,8 +53,11 @@
   }
   var typed = "";
   addEventListener("keydown", function (e) {
-    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.key.length !== 1) return;
-    typed = (typed + e.key.toLowerCase()).slice(-11);
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey) return;
+    // 日本語入力がオンでも拾えるように、文字が取れないときは、押したキーの場所で見る
+    var c = e.key.length === 1 && e.key.charCodeAt(0) < 128 ? e.key : /^Key[A-Z]$/.test(e.code) ? e.code.slice(3) : e.code === "Space" ? " " : "";
+    if (!c) return;
+    typed = (typed + c.toLowerCase()).slice(-11);
     if (typed === "system call" || /syscall$/.test(typed)) { typed = ""; e.preventDefault(); open(); }
   });
   var brand = document.querySelector(".brand"), taps = [];

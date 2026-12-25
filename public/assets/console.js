@@ -48,9 +48,9 @@
     }],
     [/^(時刻|time)\s*(\d{1,2})時?$/, "時刻 21", "その時刻のサイトを見る（0〜23）", function (m) { var d = new Date(S.now); if (+m[2] > 23) return say("0 から 23 で書いてください。"); d.setHours(+m[2], 0); at(d); }],
     [/^(季節|season)\s*([春夏秋冬])$/, "季節 夏", "その季節のサイトを見る", function (m) { var d = new Date(S.now); d.setDate(12); d.setMonth(SEASON[m[2]] - 1); at(d); }],
-    [/^(光|generate luminous element)$/, "光", "光の粒を作る", light],
+    [/^(光|generate luminous element|ジェネレート[・ ]?ルミナス[・ ]?エレメント)$/, "光", "光の粒を作る", light],
     [/^(地図|map)$/, "地図", "地図へ行く", function () { location.href = "/map/"; }],
-    [/^(link\s*start|リンク[・･ ]?スタート)!?！?$/, "", "", dive],
+    [/^(link\s*start|リンク[・ ]?スタート)!*$/, "", "", dive],
     [/^(log\s*out|ログアウト)$/, "", "", function () { say("ログアウト ボタンが見つかりません。"); setTimeout(function () { say("この画面を閉じることはできます。"); }, 1400); }],
     [/^(忘れる|reset)$/, "忘れる", "見つけたしるしを消す", function () { try { localStorage.removeItem("johukku.found"); localStorage.removeItem("johukku.gold"); } catch (e) { /* もともと残っていない */ } say("しるしを消しました。"); }],
     [/^(0500|〇五〇〇)$/, "", "", function () { say("前の夜のことを、五人は覚えていません。"); }],
@@ -60,9 +60,11 @@
     [/^(閉じる|close|exit)$/, "閉じる", "この画面を閉じる", function () { box.close(); }]
   ];
   function run(text) {
-    var t = text.trim().toLowerCase().replace(/^system call[,、.\s]*/, "").replace(/　/g, " ");
-    if (!t) return;
+    // 全角の英数字と空白は半角にそろえる。頭の「システム・コール」は、付けても付けなくてもよい
+    var all = text.normalize("NFKC").trim().toLowerCase(), t = all.replace(/^(system\s*call|システム[・ ]?コール)[,、。.!\s]*/, "");
+    if (!all) return;
     say("> " + text.trim(), "me");
+    if (!t) return say("つながっています。続けて、命令を書いてください。");
     for (var i = 0; i < LIST.length; i++) { var m = LIST[i][0].exec(t); if (m) return LIST[i][3](m); }
     say("その命令はありません。「ヘルプ」で一覧が出ます。");
   }
