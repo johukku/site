@@ -1,4 +1,4 @@
-# AGENTS.md
+# AI の作業者へ
 
-このリポジトリの決まりは [CLAUDE.md](CLAUDE.md) に書いてある。作業の前に読み、それに従う。
+最初に [HANDOVER.md](HANDOVER.md)（1 枚で分かる引き継ぎ書）を読む。作業の前に [CLAUDE.md](CLAUDE.md)（決まりの全部）を読み、それに従う。
 （Claude Code 以外の AI も同じ決まりで動く。）

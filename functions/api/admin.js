@@ -13,7 +13,7 @@
 // ============================================================
 
 import {
-  json, safeEqual, jstDay, getCookie, visitHash, ownerCookie, OWNER_COOKIE, SEEN_COOKIE,
+  json, safeEqual, jstDay, getCookie, visitHash, hasThreads, ownerCookie, OWNER_COOKIE, SEEN_COOKIE,
 } from "../_shared.js";
 
 const STATS_DAYS = 30;       // 管理画面に出す日数
@@ -40,9 +40,10 @@ export async function onRequestPost({ request, env }) {
   try {
     switch (payload.action) {
       case "list": {
-        const { results } = await env.DB.prepare(
-          "SELECT id, name, body, created_at, approved, hidden FROM comments " +
-          "ORDER BY approved ASC, id DESC LIMIT 200"
+        const { results } = await env.DB.prepare((await hasThreads(env))
+          ? "SELECT c.id, c.name, c.body, c.created_at, c.approved, c.hidden, r.parent FROM comments c " +
+            "LEFT JOIN replies r ON r.id = c.id ORDER BY c.approved ASC, c.id DESC LIMIT 200"
+          : "SELECT id, name, body, created_at, approved, hidden FROM comments ORDER BY approved ASC, id DESC LIMIT 200"
         ).all();
         return json({ comments: results || [] });
       }
@@ -61,7 +62,18 @@ export async function onRequestPost({ request, env }) {
 
       case "delete":
         if (!id) return json({ error: "id が必要です。" }, 400);
-        await env.DB.prepare("DELETE FROM comments WHERE id = ?").bind(id).run();
+        if (!(await hasThreads(env))) {
+          await env.DB.prepare("DELETE FROM comments WHERE id = ?").bind(id).run();
+          return json({ ok: true });
+        }
+        // 付いている返信とリアクションも消す。replies は、どれを消すかを決めるのに使うので最後
+        await env.DB.batch([
+          ...["reactions", "reaction_marks"].map((t) => env.DB.prepare(
+            `DELETE FROM ${t} WHERE comment_id = ?1 OR comment_id IN (SELECT id FROM replies WHERE parent = ?1)`
+          ).bind(id)),
+          env.DB.prepare("DELETE FROM comments WHERE id = ?1 OR id IN (SELECT id FROM replies WHERE parent = ?1)").bind(id),
+          env.DB.prepare("DELETE FROM replies WHERE id = ?1 OR parent = ?1").bind(id),
+        ]);
         return json({ ok: true });
 
       // このブラウザを集計から外す / 戻す。Set-Cookie を出すのはここだけ
@@ -106,9 +118,11 @@ export async function onRequestPost({ request, env }) {
           env.DB.prepare("SELECT COALESCE(SUM(hits), 0) AS total, MIN(day) AS since FROM counter"),
           env.DB.prepare("SELECT day, reason, n FROM counter_skips WHERE day >= ?1").bind(from),
           // 投稿が来ない間も、連投判定の済んだ IP ハッシュを残さない（comments.js と同じ 2 日）。
-          // 上の res[2]〜res[4] の番号がずれないよう、必ず最後に置く
+          // 上の res[2]〜res[4] の番号がずれないよう、必ず後ろに置く
           env.DB.prepare("UPDATE comments SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?1")
             .bind(new Date(Date.now() - 2 * 86400000).toISOString()),
+          // リアクションの印も、前日までの分を残さない
+          ...((await hasThreads(env)) ? [env.DB.prepare("DELETE FROM reaction_marks WHERE day < ?1").bind(today)] : []),
         ]);
         const hits = Object.create(null);
         const skips = Object.create(null);

@@ -19,8 +19,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 # ゲーム本体。別の場所（デスクトップの C:\自由）で作った物の写しなので見ない
-GAMES = {"games/0500/play/index.html", "games/genjo/play/index.html"}
-NO_ADS = {"admin/index.html"} | GAMES          # 広告のタグを入れないページ
+GAMES = {"games/0500/play/index.html", "games/genjo/play/index.html", "games/mizeni/play/index.html"}
+NO_ADS = {"admin/index.html", "castle/index.html", "b1/index.html"} | GAMES          # 広告のタグを入れないページ
 ADS = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 # ?v= は中身から決まる。改行の違いでは変わらない

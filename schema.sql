@@ -23,6 +23,32 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE INDEX IF NOT EXISTS idx_comments_approved
   ON comments (approved, hidden, id DESC);
 
+-- 返信。返信も comments の 1 行で、どの書き込みへの返信かをここに持つ（2026-12-25）。
+CREATE TABLE IF NOT EXISTS replies (
+  id     INTEGER PRIMARY KEY,         -- 返信の comments.id
+  parent INTEGER NOT NULL             -- 返信先の comments.id（返信への返信も、元の書き込みにそろえる）
+);
+
+CREATE INDEX IF NOT EXISTS idx_replies_parent ON replies (parent);
+
+-- リアクションの数。書き込みと種類ごとの合計だけ。
+CREATE TABLE IF NOT EXISTS reactions (
+  comment_id INTEGER NOT NULL,
+  kind       TEXT NOT NULL,           -- like / wow / lol / scary（functions/api/react.js の KINDS）
+  n          INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (comment_id, kind)
+) WITHOUT ROWID;
+
+-- 同じ回線が同じリアクションを 1 日に 2 回押せないようにする印。ip_hash の作り方は下の visits と同じ（日付入り）。
+-- 前日までの分は、次に誰かがリアクションを押したとき（または管理画面を開いたとき）に消す。
+CREATE TABLE IF NOT EXISTS reaction_marks (
+  day        TEXT NOT NULL,
+  ip_hash    TEXT NOT NULL,
+  comment_id INTEGER NOT NULL,
+  kind       TEXT NOT NULL,
+  PRIMARY KEY (day, ip_hash, comment_id, kind)
+) WITHOUT ROWID;
+
 CREATE INDEX IF NOT EXISTS idx_comments_ip
   ON comments (ip_hash, created_at);
 

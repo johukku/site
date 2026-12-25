@@ -123,3 +123,18 @@ export function clean(value, maxLength, { allowNewline = false } = {}) {
   if (!allowNewline) s = s.replace(/\s+/g, " ");
   return s.trim().slice(0, maxLength);
 }
+
+/**
+ * 返信とリアクションの表（replies・reactions・reaction_marks）が、データベースにあるか。
+ * コードが先に出て表がまだ無い間も、掲示板と管理画面を今までどおり動かすために見る。
+ * あると分かったら覚えておき、次からは調べない。
+ */
+let threadsReady = false;
+export async function hasThreads(env) {
+  if (threadsReady) return true;
+  const row = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN ('replies', 'reactions', 'reaction_marks')"
+  ).first();
+  threadsReady = row?.n === 3;
+  return threadsReady;
+}
