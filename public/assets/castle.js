@@ -261,7 +261,8 @@
     if (b.classList.contains("how")) info.textContent = "輪が縮みきる瞬間に押すと受け流せます。よろけたら、続けて押してください。五回目で光が飛びます。無傷で勝つと三層登れます。";
     if (b.classList.contains("back")) menu(false);
     if (b.classList.contains("blank")) {
-      if (save.clear) { document.body.classList.add("logout"); setTimeout(function () { location.href = "/"; }, 1500); return; }
+      // 先に登りきった人は空欄を見られないので、同じ所のログアウトでもしるしを付ける
+      if (save.clear) { var first = S && S.found("blank"); document.body.classList.add("logout"); setTimeout(function () { location.href = "/"; }, first ? 3200 : 1500); return; }
       info.textContent = "ここには何もありません。前は、何かあった気がします。"; if (S) S.found("blank");
     }
   });
@@ -275,6 +276,6 @@
   new ResizeObserver(resize).observe(cv);
   document.fonts.load('16px "Dot"', "百層の城").then(function () { draw(); }, function () { /* 端末の字で出る */ });
   resize();
-  if (S) S.found("castle");
+  if (S) { S.found("castle"); if (save.clear) S.found("floor75"); }      // 登りきった直後に閉じた人にも付ける
   window.JKCastle = { press: press, state: function () { return { mode: mode, floor: floor, hp: me && me.hp, foe: foe && { st: foe.st, hp: foe.hp, left: foe.st === "wind" ? (foe.combo.filter(function (c) { return !c.state && !c.done; })[0] || { at: 99 }).at - foe.clock : null, hits: foe.hits } }; }, jump: function (n) { begin(n); wake(); } };
 })();

@@ -212,7 +212,7 @@
     me.step += dt * 8;
     stuck = Math.hypot(me.x - ox, me.y - oy) < v * 0.2 ? stuck + 1 : 0;
     if (stuck > 8) { me.path = null; stuck = 0; }
-    if (me.x > 78 && me.x < 92 && me.y > 262 && me.y < 271) { me.x = 60; go("/b1/"); }
+    if (me.x > 72 && me.x < 92 && me.y > 262 && me.y < 271) { me.x = 60; go("/b1/"); }
     return true;
   }
 
