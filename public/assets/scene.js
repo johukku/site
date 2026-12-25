@@ -33,10 +33,10 @@
         var c = document.createElement("canvas"), g;
         c.width = Math.ceil(w); c.height = Math.ceil(h);
         g = c.getContext("2d", { willReadFrequently: true });
-        g.font = '800 100px "LINE Seed JP", sans-serif';
+        g.font = '800 100px "Seed", sans-serif';
         var ink = g.measureText("johukku");
         var size = Math.min(100 * (w - (w < 700 ? 32 : 64)) / (ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight), h * 0.72);
-        g.font = "800 " + size + 'px "LINE Seed JP", sans-serif';
+        g.font = "800 " + size + 'px "Seed", sans-serif';
         g.textBaseline = "middle";
         var m = g.measureText("johukku");
         // 字の実際の上下で中央にそろえる
@@ -299,7 +299,7 @@
   // 題字は、フォントが届いてから点に変える（届かなくても 3 秒で始める）
   if (document.querySelector('canvas[data-scene="wordmark"]')) {
     Promise.race([
-      document.fonts.load('800 100px "LINE Seed JP"', "johukku"),
+      document.fonts.load('800 100px "Seed"', "johukku"),
       new Promise(function (ok) { setTimeout(ok, 3000); })
     ]).then(function () { startAll(true); }, function () { startAll(true); });
   }

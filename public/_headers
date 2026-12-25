@@ -5,6 +5,10 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
+# フォント：中身が変わると URL（?v=）も変わるので、ずっと残してよい
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # すべてのページ：他サイトの枠の中に表示させない（隠し iframe でカウンターや広告の表示回数を水増しされないように）
 /*
   Content-Security-Policy: frame-ancestors 'self'

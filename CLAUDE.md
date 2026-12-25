@@ -75,8 +75,11 @@ johukku はこのリポジトリを、自宅のデスクトップ PC と、外�
 
 - 新しい作品のページは、その作品の中にある物から世界を作る（色を変えただけの同じページにしない）。
   トップとゲームの一覧にも、その世界の色の入口を足す。`<meta name="theme-color">` も合わせる。
-- 字は Google Fonts の LINE Seed JP（太さ 400・800 の 2 つだけ。太さを 1 つ足すと、読み込みが 160KB ほど増える）。日付や機械の表示はドット文字の DotGothic16。
-  読み込みは各ページの `<head>` で、`/assets/style.css` より前に置く（ゲーム本体には入れない）。
+- 字は LINE Seed JP（CSS の名前は "Seed"。太さ 400・800 の 2 つだけ）。日付や機械の表示はドット文字の DotGothic16（"Dot"）。
+  2026-12-25 から Google Fonts をやめ、`public/assets/fonts/` に置いた物を使う（外へ何も送らない）。
+  サイトで使う字だけの `*-core` を先に読み、それに無い漢字が出たときだけ `*-rest` を読む。だから文章を足しても字は欠けない。
+  `check_html.py` が「core に無い漢字」を教える。数十字に増えたら `tools/build_fonts.py` で作り直す（やり方はその中に書いてある）。
+- ページに出す画像は WebP。`og:image`（SNS に貼ったときの絵）用に、元の JPG・PNG も残す。
 - 明朝体と、字の間を広げた見出しは使わない。前に「AI っぽい」と言われてやめた見た目だから。
 - CSS は `public/assets/style.css` の 1 本だけ。ページごとの `<style>` は作らない。
 - 動く背景は `public/assets/scene.js`（`<canvas data-scene="…">`）。画面に見えている間だけ動き、
