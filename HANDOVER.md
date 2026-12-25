@@ -50,10 +50,6 @@ python tools/verify_live.py          # 30 秒待ってから。本番とリポ�
 
 ## 残っていること
 
-- **掲示板の返信とリアクション**：コードは出ているが、本番の D1 に表がまだ無いので、ボタンは隠れている。
-  johukku がデスクトップで `npx wrangler login` をした後、
-  `npx wrangler d1 execute johukku-site --remote --file=schema.sql` を流すと、push しなくてもボタンが出る。
-  出たのを見たら、トップの更新履歴に 1 行足して、この項目を消す。
 - 小説：どれを載せるかを johukku が決めていない。置き方は CLAUDE.md の「見た目の決まり」の終わりにある。
 - 原状回復：4 本目が出たら差し替える。`public/games/genjo/index.html` の版と日付も直す。
 - フラクトライト：研究が進んだら、https://github.com/johukku/fluctlight-lab に合わせて数字を直す。
