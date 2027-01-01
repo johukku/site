@@ -1,6 +1,6 @@
 # johukku
 
-https://johukku.com/ のソースです。johukku の個人サイトで、ブラウザで遊べるゲームと小説、研究「フラクトライト」の紹介を置いています。歩いて回れるドット絵の地図と、掲示板もあります。
+https://johukku.com/ のソースです。johukku の個人サイトで、ブラウザで遊べるゲームと小説、研究「フラクトライト」の紹介を置いています。掲示板もあります。
 
 2026年9月から11月までは、Windows 用ツールの紹介ページを置いていました。ツールは各リポジトリで公開を続けています
 （旧ページの URL は `_redirects` で各リポジトリへ転送しています）。
@@ -23,12 +23,10 @@ public/              配信されるファイル（この中身だけが公開�
     0500/  genjo/  mizeni/   〇五〇〇・原状回復・身銭の紹介。play/ が本体（別の場所で作った 1 ファイルをそのまま写したもの）
   novels/            小説（作品を置くときは style.css の .novel と .chapter-nav を使う）
   fluctlight/        研究「フラクトライト」の紹介（元は johukku/fluctlight-lab）
-  map/               地図（ドット絵の町を歩いて各ページへ入る）
   bbs/               掲示板（書き込むとすぐに出る。返信とリアクションが付けられる。運営者は管理ページで非表示・削除できる）
   admin/             管理ページ（掲示板の非表示・削除と、承認制のころの保留分の公開、訪問者数の内訳、運営者の除外）
   about/  privacy/   このサイトについて・プライバシーポリシー
-  castle/  b1/       隠しページ（ネタばれは docs/HIDDEN.md）
-  assets/            CSS・JS・フォントと画像（screenshot.png・downloader.png・editor.png は各ツールの README が表示しているので残す）
+  assets/            CSS と画像（screenshot.png・downloader.png・editor.png は各ツールの README が表示しているので残す）
   404.html  _headers  _redirects  robots.txt  sitemap.xml  favicon.ico  ads.txt
 functions/api/       counter.js（カウンター）・comments.js（掲示板と返信）・react.js（リアクション）・admin.js（承認・非表示・削除、訪問者数の内訳、運営者の除外）
 schema.sql           D1 のテーブル定義
@@ -66,7 +64,7 @@ npx wrangler pages dev
 
 | コマンド | いつ | 何を見るか |
 |---|---|---|
-| `python tools/check_html.py` | push の前 | タグの閉じ忘れ、id の重複、日本語の文の途中の改行、`<head>` の読み込み。`--fix` を付けると改行を詰める |
+| `python tools/check_html.py` | push の前 | タグの閉じ忘れ、id の重複、日本語の文の途中の改行、`<head>` の読み込み、リンク切れ。`--fix` を付けると改行を詰める |
 | `python tools/verify_live.py` | push の後 | 本番の配信ファイルを全部取ってきて、リポジトリと同じか。sitemap・転送・管理画面のヘッダ・API も見る。カウンターは増やさない |
 
 ## 2 台の PC で作業する

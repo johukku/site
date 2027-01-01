@@ -9,6 +9,14 @@
 /editor/*      https://github.com/johukku/subtitle-editor        302
 /editor        https://github.com/johukku/subtitle-editor        302
 
+# 2026-12-25 から 2027-01-01 まであった地図と隠しページは、トップへ
+/map/*     /  302
+/map       /  302
+/castle/*  /  302
+/castle    /  302
+/b1/*      /  302
+/b1        /  302
+
 # さらに古い URL（2026-09 の再編の前は、字幕ツールの使い方と FAQ がここにあった）
 /usage/*  https://github.com/johukku/whisper-subtitle-tool  302
 /usage    https://github.com/johukku/whisper-subtitle-tool  302

@@ -1,11 +1,11 @@
 # 引き継ぎ書
 
-初めてこのサイトを触る AI と人のための 1 枚。2026-12-25 時点。
+初めてこのサイトを触る AI と人のための 1 枚。2027-01-01 時点。
 決まりの全部は [CLAUDE.md](CLAUDE.md) にある。作業の前に、そちらも読む。
 
 ## これは何か
 
-- https://johukku.com/ 。johukku の個人サイト。ゲーム 3 本、研究の紹介、掲示板、歩ける地図、隠し要素がある。小説のページはまだ白紙。
+- https://johukku.com/ 。johukku の個人サイト。昔ながらの素朴な作りで、ゲーム 3 本、研究の紹介、掲示板がある。小説のページはまだ白紙。
 - 静的な HTML・CSS・JS だけ。ビルドもフレームワークも無い。Cloudflare Pages で配信し、API だけ Pages Functions と D1（SQLite）で動く。
 - **`master` に push すると、30 秒ほどで本番に出る。** 確認用の環境は無い。
 
@@ -14,12 +14,8 @@
 | 変えたいもの | ファイル |
 |---|---|
 | ページの文章 | `public/<ページ>/index.html`（トップは `public/index.html`） |
-| 見た目 | `public/assets/style.css` の 1 本だけ。`<body class="t-…">` でページごとに世界が変わる |
-| 動く背景 | `public/assets/scene.js`（`<canvas data-scene="…">`） |
-| 時刻と季節 | `public/assets/when.js`。URL に `?at=2027-07-07T20:00` を付けるとその時刻で見られる |
-| 地図 | `public/map/`・`public/assets/map.js` |
+| 見た目 | `public/assets/style.css` の 1 本だけ。全ページ共通 |
 | 掲示板・カウンター・管理 | `functions/api/*.js`、表は `schema.sql` |
-| 隠し要素 | `secret.js`・`console.js`・`castle.js`・`b1.js`（ネタばれは [docs/HIDDEN.md](docs/HIDDEN.md)） |
 | ゲーム本体 | `public/games/*/play/index.html`。**別の場所で作った物の写し。ここで直さない** |
 
 ## 直して出すまで
@@ -27,7 +23,7 @@
 ```
 git pull
 （直す）
-python tools/check_html.py --fix     # HTML の検査。CSS・JS の ?v= も合わせる
+python tools/check_html.py --fix     # HTML の検査。CSS の ?v= も合わせる
 npx wrangler pages dev public        # 手元で見る
 git add <直したファイル> && git commit && git push
 python tools/verify_live.py          # 30 秒待ってから。本番とリポジトリが同じかを見る
@@ -44,9 +40,8 @@ python tools/verify_live.py          # 30 秒待ってから。本番とリポ�
 
 ## johukku の好み
 
-- クールな見た目。ページごとに雰囲気を変える。「AI っぽい」明朝体・字間の広い見出し・気取った文は嫌い。
-- 重いサイトは嫌い。背景は 1 秒 30 回までで、見えていないときは止める。
-- 隠し要素の場所は、聞かれるまで本人に言わない。
+- 2027-01-01 の決定：ネット黎明期の個人サイト（手本は「竹箒」）。**仕掛けは足さない**。動く背景・地図・隠し要素は、あったものを全部外した。
+- 「AI っぽい」明朝体・字間の広い見出し・気取った文は嫌い。重いサイトも嫌い。
 
 ## 残っていること
 

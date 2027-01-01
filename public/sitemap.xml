@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://johukku.com/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/games/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/games/0500/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://johukku.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/games/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/games/0500/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://johukku.com/games/0500/play/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://johukku.com/games/genjo/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://johukku.com/games/genjo/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://johukku.com/games/genjo/play/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/games/mizeni/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://johukku.com/games/mizeni/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://johukku.com/games/mizeni/play/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://johukku.com/novels/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/fluctlight/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/map/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://johukku.com/bbs/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/about/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://johukku.com/privacy/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://johukku.com/novels/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/fluctlight/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/bbs/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/about/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://johukku.com/privacy/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

@@ -13,47 +13,33 @@
 <meta property="og:url" content="https://johukku.com/bbs/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#cdd1d0">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
      crossorigin="anonymous"></script>
-<link rel="preload" href="/assets/fonts/seed-400-core.woff2?v=a4cee3a4" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/seed-800-core.woff2?v=9ff50337" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=fd797106">
-<script defer src="/assets/secret.js?v=ef5aa22f" data-console="/assets/console.js?v=2967c31e"></script>
+<link rel="stylesheet" href="/assets/style.css?v=9d50bc19">
 </head>
-<body class="t-bbs">
+<body>
+<div class="page">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">johukku</a>
-    <nav class="site-nav" aria-label="サイト内">
-      <a href="/games/">ゲーム</a>
-      <a href="/novels/">小説</a>
-      <a href="/fluctlight/">フラクトライト</a>
-      <a href="/bbs/" aria-current="page">掲示板</a>
-      <a href="/map/">地図</a>
-      <a href="/about/">このサイト</a>
-    </nav>
-  </div>
-</header>
+<nav class="nav" aria-label="サイト内">
+  <a href="/">トップ</a>
+  <a href="/games/">ゲーム</a>
+  <a href="/novels/">小説</a>
+  <a href="/fluctlight/">フラクトライト</a>
+  <a href="/bbs/" aria-current="page">掲示板</a>
+  <a href="/about/">このサイト</a>
+</nav>
 
 <main>
-  <div class="led">
-    <div class="led-in">
-      <h1>掲示板</h1>
-      <time id="clock" aria-hidden="true"></time>
-    </div>
-    <div class="led-run"><p>感想でも、ひとことでも。書き込むとすぐに表示されます。</p></div>
-  </div>
-  <div class="wrap">
+<h1>掲示板</h1>
+<p>感想でも、ひとことでも、ご自由にどうぞ。書き込むとすぐに表示されます。</p>
 
   <section>
     <h2>書き込む</h2>
-    <div class="note-box">
-      <strong>書き込むとすぐに表示されます</strong>誰でも自由に書き込めます。お名前と本文はそのまま公開されるので、本名や連絡先は書かないでください。URL を含む投稿と、3 分以内の続けての投稿はできません<span id="reply-rule" hidden>（返信は 30 秒）</span>。決まりに合わない書き込みは、予告なく非公開にしたり削除したりすることがあります（<a href="/privacy/">プライバシーポリシー</a>の「掲示板について」）。
-    </div>
+    <p class="small">
+      誰でも自由に書き込めます。お名前と本文はそのまま公開されるので、本名や連絡先は書かないでください。URL を含む投稿と、3 分以内の続けての投稿はできません<span id="reply-rule" hidden>（返信は 30 秒）</span>。決まりに合わない書き込みは、予告なく非公開にしたり削除したりすることがあります（<a href="/privacy/">プライバシーポリシー</a>の「掲示板について」）。
+    </p>
 
     <form id="post-form" class="bbs-form" autocomplete="off">
       <p id="reply-to" class="reply-to" hidden><span></span><button type="button">やめる</button></p>
@@ -83,24 +69,14 @@
     <h2>書き込み</h2>
     <div id="list"><p class="muted small">読み込み中...</p></div>
   </section>
-  </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <nav aria-label="サイト内">
-      <a href="/">トップ</a>
-      <a href="/games/">ゲーム</a>
-      <a href="/novels/">小説</a>
-      <a href="/fluctlight/">フラクトライト</a>
-      <a href="/bbs/">掲示板</a>
-      <a href="/map/">地図</a>
-      <a href="/about/">このサイトについて</a>
-      <a href="/privacy/">プライバシーポリシー</a>
-    </nav>
-    <p>&copy; 2026 johukku</p>
-  </div>
+<footer>
+  <p><a href="/">トップへ戻る</a></p>
+  <p>&copy; 2026-2027 johukku　<a href="/privacy/">プライバシーポリシー</a></p>
 </footer>
+
+</div>
 
 <script>
 (function () {
@@ -126,7 +102,7 @@
     if (isNaN(d)) return "";
     var j = new Date(d.getTime() + 9 * 3600 * 1000);
     var p = function (n) { return String(n).padStart(2, "0"); };
-    return j.getUTCFullYear() + "-" + p(j.getUTCMonth() + 1) + "-" + p(j.getUTCDate()) +
+    return j.getUTCFullYear() + "/" + p(j.getUTCMonth() + 1) + "/" + p(j.getUTCDate()) +
            " " + p(j.getUTCHours()) + ":" + p(j.getUTCMinutes());
   }
 
@@ -165,7 +141,7 @@
     replyTo = id;
     tag.hidden = !id;
     btn.textContent = id ? "返信する" : "書き込む";
-    if (id) { tag.firstElementChild.textContent = name + " さんの書き込みに返信します。"; form.scrollIntoView({ block: "center", behavior: "smooth" }); bodyEl.focus({ preventScroll: true }); }
+    if (id) { tag.firstElementChild.textContent = name + " さんの書き込みに返信します。"; form.scrollIntoView({ block: "center" }); bodyEl.focus({ preventScroll: true }); }
   }
   tag.querySelector("button").addEventListener("click", function () { setReply(null); });
 
@@ -235,14 +211,6 @@
       })
       .finally(function () { btn.disabled = false; });
   });
-
-  // 電光掲示板の時計（見ている人の端末の時刻）
-  function tick() {
-    var d = new Date();
-    document.getElementById("clock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-  }
-  tick();
-  setInterval(tick, 5000);
 
   load();
 })();

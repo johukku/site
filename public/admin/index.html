@@ -6,26 +6,19 @@
 <title>管理</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
-<link rel="preload" href="/assets/fonts/seed-400-core.woff2?v=a4cee3a4" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/seed-800-core.woff2?v=9ff50337" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=fd797106">
+<link rel="stylesheet" href="/assets/style.css?v=9d50bc19">
 </head>
-<body class="t-plain">
+<body>
+<div class="page">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">johukku</a>
-    <span class="faint small">管理画面</span>
-  </div>
-</header>
+<p class="nav"><a href="/">トップ</a></p>
 
 <main>
-  <div class="wrap page-head">
   <h1>掲示板の管理</h1>
 
   <section id="login-area">
     <div class="note-box">
-      <strong>合言葉を入れてください</strong>入力した合言葉はこのブラウザのタブにだけ残ります。サーバーには毎回送信されます。開くと、このブラウザは訪問者数の集計から外れます。
+      <strong>合言葉を入れてください。</strong>入力した合言葉はこのブラウザのタブにだけ残ります。サーバーには毎回送信されます。開くと、このブラウザは訪問者数の集計から外れます。
     </div>
     <form id="login-form" class="bbs-form">
       <div class="bbs-row">
@@ -57,15 +50,9 @@
       「人数」がカウンターに足された数。右の 4 列は数えなかったアクセスの件数です（運営者＝除外中のブラウザ、自動巡回＝検索エンジンや Google の審査など、同じ人＝その日 2 回目以降や同じ回線の別の端末、その他＝回線を判定できず数えなかったものなど。ここが増えていたら IP_SALT の設定を確認）。回線（IP）単位で数えはじめたのは 2026-09-17 の途中からです（その日はブラウザ単位の分が混ざり、それより前はすべてブラウザ単位）。
     </p>
   </section>
-  </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <nav><a href="/">トップ</a><a href="/bbs/">掲示板</a></nav>
-    <p>&copy; 2026 johukku</p>
-  </div>
-</footer>
+</div>
 
 <script>
 (function () {

@@ -14,115 +14,61 @@
 <meta property="og:url" content="https://johukku.com/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#d8dce0">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960184588930344"
      crossorigin="anonymous"></script>
-<link rel="preload" href="/assets/fonts/seed-400-core.woff2?v=a4cee3a4" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/seed-800-core.woff2?v=9ff50337" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=fd797106">
-<script src="/assets/when.js?v=b574cd64"></script>
-<script defer src="/assets/scene.js?v=e3bea2c6"></script>
-<script defer src="/assets/secret.js?v=ef5aa22f" data-console="/assets/console.js?v=2967c31e"></script>
+<link rel="stylesheet" href="/assets/style.css?v=9d50bc19">
 </head>
-<body class="t-top">
+<body>
+<div class="page">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">johukku</a>
-    <nav class="site-nav" aria-label="サイト内">
-      <a href="/games/">ゲーム</a>
-      <a href="/novels/">小説</a>
-      <a href="/fluctlight/">フラクトライト</a>
-      <a href="/bbs/">掲示板</a>
-      <a href="/map/">地図</a>
-      <a href="/about/">このサイト</a>
-    </nav>
-  </div>
+<header class="title">
+  <h1>johukku</h1>
+  <p>作ったものを置いている、個人のサイトです。</p>
 </header>
 
+<p class="counter" id="counter">あなたは <b id="counter-digits">-</b> 人目の訪問者です<br>（本日 <span id="counter-today">-</span> 人　昨日 <span id="counter-yesterday">-</span> 人）</p>
+
 <main>
+<h2>もくじ</h2>
+<table class="menu">
+  <tbody>
+    <tr>
+      <th><a href="/games/">ゲーム</a></th>
+      <td>
+        ブラウザで遊べます。
+        <ul>
+          <li><a href="/games/genjo/">原状回復</a>　一人称のホラーゲーム</li>
+          <li><a href="/games/mizeni/">身銭</a>　負けた分を身体で払う取引のゲーム</li>
+          <li><a href="/games/0500/">〇五〇〇</a>　五人の兵と夜を越すゲーム</li>
+        </ul>
+      </td>
+    </tr>
+    <tr><th><a href="/novels/">小説</a></th><td>まだ置いていません。</td></tr>
+    <tr><th><a href="/fluctlight/">フラクトライト</a></th><td>小さな人工生命を育てて、思いやりが残るかを調べている研究です。</td></tr>
+    <tr><th><a href="/bbs/">掲示板</a></th><td>感想でも、ひとことでも、ご自由にどうぞ。</td></tr>
+    <tr><th><a href="/about/">このサイト</a></th><td>連絡先と、以前に置いていたツールの行き先です。</td></tr>
+  </tbody>
+</table>
 
-  <div class="top-hero">
-    <canvas data-scene="wordmark" aria-hidden="true"></canvas>
-    <h1>johukku</h1>
-    <p>作ったものを置いている、個人のサイトです。<span class="now" data-when></span></p>
-  </div>
-
-  <div class="doors">
-    <a class="door d-genjo" href="/games/genjo/">
-      <span class="shot"><img src="/assets/genjo.webp" width="960" height="720" alt=""></span>
-      <div class="door-text">
-        <h2>原状回復</h2>
-        <p>引っ越しの日、部屋の傷をビデオに撮っていた人が、黄色い部屋に落ちます。八か月後に防護服の調査隊が、その三週間後には銃を持った隊が、同じ場所へ降ります。撮った映像を見返しながら進む、一人称のホラーゲームです。テープ三本で約1時間40分です。</p>
-      </div>
-    </a>
-    <a class="door d-0500" href="/games/0500/">
-      <canvas data-scene="searchlight" aria-hidden="true"></canvas>
-      <div class="door-text">
-        <h2>〇五〇〇</h2>
-        <p>山の上の観測所で、五人の兵と夜を越すゲームです。夜明けまでに一人でも失えば、夜はまた二十二時から始まります。兵たちは前の夜を覚えていません。</p>
-      </div>
-    </a>
-    <a class="door d-mizeni" href="/games/mizeni/">
-      <canvas data-scene="market" aria-hidden="true"></canvas>
-      <div class="door-text">
-        <h2><span>身</span>銭</h2>
-        <p>地下の取引場で張り、負けた分は身体で払うゲームです。一千万円を返し終えたら、外に出られます。</p>
-      </div>
-    </a>
-    <a class="door d-lab" href="/fluctlight/">
-      <canvas data-scene="light" aria-hidden="true"></canvas>
-      <div class="door-text">
-        <h2>フラクトライト</h2>
-        <p>自分で思いやりを捨てられる存在が、それでも思いやりを保つか。小さな人工生命を育てて調べている研究です。</p>
-      </div>
-    </a>
-    <a class="door d-map" href="/map/">
-      <img src="/assets/map.png" width="480" height="150" loading="lazy" alt="">
-      <div class="door-text">
-        <h2>地図</h2>
-        <p>ドット絵の町を歩いて、各ページへ入れます。</p>
-      </div>
-    </a>
-    <a class="door d-novels" href="/novels/">
-      <div class="door-text">
-        <h2>小説</h2>
-        <p>まだ白紙です。</p>
-      </div>
-    </a>
-    <a class="door d-bbs" href="/bbs/">
-      <div class="door-text">
-        <h2>掲示板</h2>
-        <p>感想でも、ひとことでも。書き込むとすぐに表示されます。</p>
-      </div>
-    </a>
-  </div>
-
-  <div class="wrap">
-  <section>
-    <h2>更新履歴</h2>
-    <ul class="history">
-      <li><time datetime="2026-12-25">2026-12-25</time><span><a href="/bbs/">掲示板</a>の書き込みに、返信とリアクションを付けられるようになりました。</span></li>
-      <li><time datetime="2026-12-25">2026-12-25</time><span>ゲーム「<a href="/games/mizeni/">身銭</a>」を置きました。「<a href="/map/">地図</a>」を作りました。トップが、時刻と季節で変わるようになりました。</span></li>
-      <li><time datetime="2026-12-24">2026-12-24</time><span>ゲーム「<a href="/games/genjo/">原状回復</a>」に、三本目のテープ「回収」を足しました。</span></li>
-      <li><time datetime="2026-12-24">2026-12-24</time><span>ゲーム「<a href="/games/genjo/">原状回復</a>」に、二本目のテープ「調査」を足しました。</span></li>
-      <li><time datetime="2026-12-24">2026-12-24</time><span>「<a href="/fluctlight/">フラクトライト</a>」のページを置きました。サイトの見た目を作り直しました。</span></li>
-      <li><time datetime="2026-12-24">2026-12-24</time><span>ゲーム「<a href="/games/genjo/">原状回復</a>」を置きました。</span></li>
-      <li><time datetime="2026-11-04">2026-11-04</time><span>サイトを作り直しました。ゲーム「<a href="/games/0500/">〇五〇〇</a>」を置きました。</span></li>
-      <li><time datetime="2026-09-09">2026-09-09</time><span>サイトを開きました。</span></li>
-    </ul>
-  </section>
-
-  <div class="counter" id="counter">
-    あなたは<span class="digits" id="counter-digits"><span>-</span></span>人目の訪問者です<span class="sub">
-      本日 <span id="counter-today">-</span> 人　／　昨日 <span id="counter-yesterday">-</span> 人
-    </span>
-  </div>
-  </div>
-
+<h2>更新履歴</h2>
+<ul class="history">
+  <li><time datetime="2027-01-01">2027/01/01</time><span>サイトを作り直しました。</span></li>
+  <li><time datetime="2026-12-25">2026/12/25</time><span><a href="/bbs/">掲示板</a>の書き込みに、返信とリアクションを付けられるようになりました。</span></li>
+  <li><time datetime="2026-12-25">2026/12/25</time><span>ゲーム「<a href="/games/mizeni/">身銭</a>」を置きました。</span></li>
+  <li><time datetime="2026-12-24">2026/12/24</time><span>ゲーム「<a href="/games/genjo/">原状回復</a>」を置きました。同じ日に、二本目「調査」と三本目「回収」を足しました。</span></li>
+  <li><time datetime="2026-12-24">2026/12/24</time><span>「<a href="/fluctlight/">フラクトライト</a>」のページを置きました。</span></li>
+  <li><time datetime="2026-11-04">2026/11/04</time><span>サイトを作り直しました。ゲーム「<a href="/games/0500/">〇五〇〇</a>」を置きました。</span></li>
+  <li><time datetime="2026-09-09">2026/09/09</time><span>サイトを開きました。</span></li>
+</ul>
 </main>
+
+<footer>
+  <p>&copy; 2026-2027 johukku　<a href="/privacy/">プライバシーポリシー</a></p>
+</footer>
+
+</div>
 
 <script>
 (function () {
@@ -134,9 +80,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (typeof d.total !== "number") throw new Error("bad");
-        var s = String(d.total).padStart(8, "0");
-        document.getElementById("counter-digits").innerHTML =
-          s.split("").map(function (c) { return "<span>" + c + "</span>"; }).join("");
+        document.getElementById("counter-digits").textContent = String(d.total).padStart(6, "0");
         document.getElementById("counter-today").textContent = d.today;
         document.getElementById("counter-yesterday").textContent = d.yesterday;
       })
@@ -147,22 +91,6 @@
   else run();
 })();
 </script>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <nav aria-label="サイト内">
-      <a href="/">トップ</a>
-      <a href="/games/">ゲーム</a>
-      <a href="/novels/">小説</a>
-      <a href="/fluctlight/">フラクトライト</a>
-      <a href="/bbs/">掲示板</a>
-      <a href="/map/">地図</a>
-      <a href="/about/">このサイトについて</a>
-      <a href="/privacy/">プライバシーポリシー</a>
-    </nav>
-    <p>&copy; 2026 johukku</p>
-  </div>
-</footer>
 
 </body>
 </html>
